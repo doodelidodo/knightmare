@@ -2040,56 +2040,12 @@ def test_coach() -> bool:
 
 
 # --------------------------------------------------------------------------
-# 20) Highlights: Momente einer Woche
+# 20) Varianten in den Erklaerungen
 # --------------------------------------------------------------------------
-def test_content() -> bool:
-    from datetime import datetime
-    from types import SimpleNamespace
-
-    from . import coach, content
+def test_lines() -> bool:
+    from . import coach
 
     ok = True
-    g = lambda gid, result, term=None: SimpleNamespace(  # noqa: E731
-        id=gid, url="u", platform="lichess", time_class="rapid", played_at=datetime(2026, 11, 5, 18), color="white",
-        result=result, opponent="x", opponent_rating=1100, my_rating=1100, opening_family="Pirc", opening_name=None,
-        termination=term)
-
-    def mv(i, ply, before, after, loss, cat="ok", **kw):
-        base = dict(id=i, ply=ply, move_number=(ply + 1) // 2, san="Qd5", cp_before=before, cp_after=after,
-                    win_loss=loss, category=cat, error_type=None, missed_motif=None, mate_in=None,
-                    best_move_san=None, refutation_san=None, clock_seconds=None)
-        base.update(kw)
-        return SimpleNamespace(**base)
-
-    # Absturz: +7 -> -5 in einem Zug, Partie verloren.
-    moves = [mv(1, 41, 700, 690, 0.1), mv(2, 43, 700, -500, 80, "blunder", error_type="hanging_piece")]
-    kinds = [m["kind"] for m in content.game_moments(g(1, "loss"), moves)]
-    ok &= _check("Absturz erkannt", kinds == ["collapse"], str(kinds))
-    # Gegnergeschenk: nach meinem Zug 0.0, vor dem naechsten +3 - und ich nehme es (Verlust 1).
-    moves = [mv(3, 21, 10, 0, 0.5), mv(4, 23, 300, 290, 1.0)]
-    found = content.game_moments(g(2, "win"), moves)
-    ok &= _check("Gegnerpatzer bestraft", [m["kind"] for m in found] == ["punished"] and found[0]["gift"] > 20, str(found))
-    moves = [mv(5, 21, 10, 0, 0.5), mv(6, 23, 300, -50, 32, "blunder")]
-    kinds = [m["kind"] for m in content.game_moments(g(3, "loss"), moves)]
-    ok &= _check("Gegnerpatzer nicht bestraft", "unpunished" in kinds, str(kinds))
-    # Gegnerzug mit Luecke (ein Zug fehlt in der Liste) zaehlt nicht.
-    moves = [mv(7, 21, 10, 0, 0.5), mv(8, 25, 300, 290, 1.0)]
-    ok &= _check("nur direkt aufeinanderfolgende Zuege", content.game_moments(g(4, "win"), moves) == [])
-    # Verpasstes Matt und Comeback.
-    moves = [mv(9, 11, -900, -900, 0), mv(10, 31, 1000, 800, 5, "mistake", mate_in=2, error_type="missed_mate")]
-    kinds = sorted(m["kind"] for m in content.game_moments(g(5, "win"), moves))
-    ok &= _check("Matt verpasst + Comeback", kinds == ["comeback", "missed_mate"], str(kinds))
-    # Zeit: gewonnen gestanden, auf Zeit verloren - aber nicht, wenn der letzte Zug Matt war.
-    moves = [mv(11, 61, 800, 800, 0)]
-    ok &= _check("Zeit-Drama", [m["kind"] for m in content.game_moments(g(6, "loss", "Opp won on time"), moves)] == ["clock"])
-    moves = [mv(12, 61, 800, 1000, 0, san="Rg1#")]
-    ok &= _check("Matt als letzter Zug ist kein Zeit-Drama",
-                 content.game_moments(g(7, "loss", "Opp won on time"), moves) == [])
-    # Auswahl: derselbe Zug nur einmal, hoechstens zwei pro Partie, staerkster zuerst.
-    ms = [{"kind": "a", "score": 10, "game": {"id": 1}, "ply": 5}, {"kind": "b", "score": 30, "game": {"id": 1}, "ply": 5},
-          {"kind": "c", "score": 20, "game": {"id": 1}, "ply": 7}, {"kind": "d", "score": 15, "game": {"id": 1}, "ply": 9},
-          {"kind": "e", "score": 5, "game": {"id": 2}, "ply": 1}]
-    ok &= _check("Auswahl: dedupe, max. 2 pro Partie", [m["kind"] for m in content.pick(ms)] == ["b", "c", "e"])
     # Variante: die Folge endet beim ersten ruhigen Zug - eine Antwort auf Schach
     # ist aber nicht ruhig, sonst bricht eine Mattfolge nach dem ersten Zug ab.
     lf = coach.line_fact(chess.Board("k7/8/1K6/8/8/8/8/7R w - - 0 1"),
@@ -2098,6 +2054,130 @@ def test_content() -> bool:
     lf = coach.line_fact(chess.Board("7k/8/5K2/8/8/8/8/1R6 w - - 0 1"),
                          [chess.Move.from_uci(u) for u in ("b1b8", "h8h7", "b8h8")], chess.WHITE)
     ok &= _check("Variante: Antwort auf Schach gehoert dazu", lf is not None and len(lf["uci"]) == 3, str(lf))
+    return bool(ok)
+
+
+
+
+# --------------------------------------------------------------------------
+# 22) Seh-Training, Motiv-Drill, Ausprobieren (seit 2.0)
+# --------------------------------------------------------------------------
+def test_new_training() -> bool:
+    from datetime import date, datetime, timedelta
+
+    from . import drill as dr, sandbox, tactics as tx, vision
+    from .config import load_settings
+    from .models import utc_now
+
+    ok = True
+    H = lambda fen, c: {chess.square_name(s) for s in vision.hanging(chess.Board(fen), c)}  # noqa: E731
+    # Ungedeckter Springer, angegriffen vom Laeufer: haengt.
+    ok &= _check("Seh-Training: ungedeckte Figur haengt", H("4k3/8/8/3n4/8/8/6B1/4K3 b - - 0 1", chess.BLACK) == {"d5"})
+    # Gedeckt und nur von einer gleichwertigen Figur angegriffen: haengt nicht.
+    ok &= _check("Seh-Training: gedeckt gegen Gleichwertiges haengt nicht",
+                 H("4k3/4p3/3n4/8/8/8/1B6/4K3 b - - 0 1", chess.BLACK) == set()
+                 and H("4k3/2p5/3n4/8/5N2/8/8/4K3 b - - 0 1", chess.BLACK) == set())
+    # Dame, von einem Bauern angegriffen - gedeckt oder nicht: haengt.
+    ok &= _check("Seh-Training: billigerer Angreifer", H("4k3/8/4q3/3P4/8/8/8/3QK3 b - - 0 1", chess.BLACK) == {"e6"})
+    # Bauern und Koenig sind kein Ziel.
+    ok &= _check("Seh-Training: Bauern zaehlen nicht", H("4k3/8/8/3p4/8/8/6B1/4K3 b - - 0 1", chess.BLACK) == set())
+    pinned = chess.Board("4k3/4r3/8/8/4N3/8/5r2/4K3 w - - 0 1")
+    # Ne4 ist gefesselt (Te7-Ke1); Tf2 steht ungedeckt neben dem Koenig - der darf schlagen.
+    hits = {chess.square_name(s): chess.square_name(a) for s, a in vision.hanging(pinned, chess.BLACK).items()}
+    ok &= _check("Seh-Training: Koenig nimmt Ungedecktes, gefesselter Springer nicht", hits == {"f2": "e1"}, str(hits))
+    defended = chess.Board("3rk3/8/8/8/8/8/3r4/4K3 w - - 0 1")
+    hits = {chess.square_name(s) for s in vision.hanging(defended, chess.BLACK)}
+    ok &= _check("Seh-Training: Koenig nimmt nichts Gedecktes", hits == set(), str(hits))
+    sol = vision.position(chess.Board("4k3/8/8/3n4/8/8/6B1/4K3 w - - 0 1"), chess.WHITE)
+    ok &= _check("Seh-Training: Loesung getrennt nach mein/sein",
+                 sol["mine"] == [] and sol["theirs"] == [{"square": "d5", "by": "g2"}], str(sol))
+
+    # Runde aus einer gespielten Partie: nur Stellungen mit mir am Zug.
+    eng = _temp_db()
+    now = utc_now()
+    pgn = "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# 0-1"
+    with eng.begin() as conn:
+        conn.execute(tx.GAMES.insert().values(
+            platform="lichess", uuid="lichess:v1", url="u", played_at=now - timedelta(days=3), time_class="rapid",
+            time_control="600+0", rated=True, color="white", result="loss", opponent="x", pgn=pgn,
+            inaccuracies=0, mistakes=0, blunders=0, analyzed_at=now, created_at=now))
+    # MIN_PLY greift: die Partie ist zu kurz - also kurz absenken.
+    old_min = vision.MIN_PLY
+    vision.MIN_PLY = 1
+    try:
+        rnd = vision.build_round(eng, None, n=4)
+    finally:
+        vision.MIN_PLY = old_min
+    ok &= _check("Seh-Training: Runde aus eigener Partie, Weiss am Zug",
+                 rnd["size"] >= 1 and all(chess.Board(i["fen"]).turn == chess.WHITE for i in rnd["items"]), str(rnd)[:300])
+    vision.record(eng, date.today(), 7, 10, 95.0)
+    hist = vision.history(eng)
+    ok &= _check("Seh-Training: Verlauf", hist["last"] == {"day": date.today().isoformat(), "correct": 7, "total": 10,
+                                                          "seconds": 95.0}, str(hist))
+
+    # Motiv-Drill: Zuordnung, feste Serie, erster Versuch zaehlt.
+    ok &= _check("Drill: Motive eines Fehlers", dr.theme_of("missed_mate", "mate", 2) == ["mate"]
+                 and dr.theme_of("hanging_piece", "fork") == ["hanging", "fork"], str(dr.theme_of("hanging_piece", "fork")))
+    today = date.today()
+    fen = "1r2r1k1/p1p2ppp/5b2/4n3/3NP3/P2P4/1PP3PP/R1B2RK1 b - - 4 20"
+    with eng.begin() as conn:
+        for i, (et, mm) in enumerate((("hanging_piece", None), ("fork", "fork"), ("positional", None))):
+            conn.execute(tx.TACTICS.insert().values(
+                key=f"lichess:d{i}#40", status="ready", game_uuid=f"lichess:d{i}", ply=40,
+                fen=fen.replace(" 20", f" {20 + i}"), played_uci="e5c6", played_san="Nc6", solution="e5d3",
+                solution_san="Nxd3", category="mistake", error_type=et, missed_motif=mm, platform="lichess",
+                time_class="rapid", color="black", box=0, attempts=0, solved=0, priority=3.0))
+    no_engine = tx.Engine(None, 0.1)
+    settings = tx.TacticSettings()
+    sess = dr.session(eng, no_engine, settings, "hanging", today)
+    ok &= _check("Drill: nur das Motiv", [i["key"] for i in sess["items"]] == ["lichess:d0#40"], str(sess)[:300])
+    again = dr.session(eng, no_engine, settings, "hanging", today)
+    ok &= _check("Drill: dieselbe Serie beim zweiten Aufruf", again["drill"] == sess["drill"] and again["round"] == 1)
+    ok &= _check("Drill: Zugehoerigkeit", dr.has(eng, sess["drill"], "lichess:d0#40")
+                 and not dr.has(eng, sess["drill"], "lichess:d1#40"))
+    ok &= _check("Drill: erster Versuch zaehlt, zweiter nicht",
+                 dr.record(eng, sess["drill"], "lichess:d0#40", False, today)
+                 and not dr.record(eng, sess["drill"], "lichess:d0#40", True, today))
+    with eng.connect() as conn:
+        t = conn.execute(tx.TACTICS.select().where(tx.TACTICS.c.key == "lichess:d0#40")).first()
+    ok &= _check("Drill: Wiederholung nachgefuehrt", t.box == 1 and t.due == today + timedelta(days=1), str(t))
+    ov = dr.overview(eng, settings, today)
+    by = {x["theme"]: x for x in ov["themes"]}
+    ok &= _check("Drill: Uebersicht zaehlt bereite Aufgaben", by["hanging"]["ready"] == 1 and by["fork"]["ready"] == 1
+                 and by["fork_in"]["ready"] == 1, str(by)[:300])
+    nxt = dr.session(eng, no_engine, settings, "fork", today, new_round=True)
+    ok &= _check("Drill: Runde 1 fuer ein neues Motiv", nxt["round"] == 1 and len(nxt["items"]) == 1, str(nxt)[:200])
+    try:
+        dr.session(eng, no_engine, settings, "gibtsnicht", today)
+        ok &= _check("Drill: unbekanntes Motiv abgelehnt", False)
+    except tx.MoveError as exc:
+        ok &= _check("Drill: unbekanntes Motiv abgelehnt", exc.code == "unknown_theme")
+
+    # Ausprobieren: Legalitaet ohne Engine, Bewertung und Antwort mit Engine.
+    res = sandbox.play(None, None, ["e2e4", "e7e5"])
+    ok &= _check("Ausprobieren: Zuege nachgespielt, ohne Engine keine Bewertung",
+                 [m["san"] for m in res["moves"]] == ["e4", "e5"] and res["turn"] == "white" and res["eval"]["win"] is None)
+    try:
+        sandbox.play(None, None, ["e2e5"])
+        ok &= _check("Ausprobieren: illegaler Zug abgelehnt", False)
+    except tx.MoveError as exc:
+        ok &= _check("Ausprobieren: illegaler Zug abgelehnt", exc.code == "illegal_move")
+    mate = sandbox.play(None, None, ["f2f3", "e7e5", "g2g4", "d8h4"])
+    ok &= _check("Ausprobieren: Matt erkannt", mate["eval"]["over"] == "checkmate" and mate["eval"]["win"] == 0.0
+                 and mate["legal"] == [])
+    sf = tx.Engine(load_settings().engine_path, 0.2)
+    if not sf.available:
+        print("  (Stockfish nicht gefunden - Bewertung übersprungen)")
+        return bool(ok)
+    try:
+        res = sandbox.play(sf, "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", [], reply=False)
+        ok &= _check("Ausprobieren: Grundreihenmatt gesehen", res["eval"]["best"] == "a1a8" and res["eval"]["mate"] == 1,
+                     str(res["eval"]))
+        res = sandbox.play(sf, "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", ["g1f2"], reply=True)
+        ok &= _check("Ausprobieren: Stockfish antwortet", res["reply"] is not None and res["turn"] == "white"
+                     and len(res["moves"]) == 2, str(res)[:200])
+    finally:
+        sf.close()
     return bool(ok)
 
 
@@ -2235,14 +2315,17 @@ def main() -> int:
     print("\n19) Coach: Fakten, Widerlegung, offene Aufgaben")
     coach_ok = test_coach()
 
-    print("\n20) Highlights: Momente einer Woche")
-    content_ok = test_content()
+    print("\n20) Varianten in den Erklaerungen")
+    content_ok = test_lines()
 
     print("\n21) Wochen-Session")
     week_ok = test_week_session()
 
+    print("\n22) Seh-Training, Motiv-Drill, Ausprobieren")
+    new_ok = test_new_training()
+
     print("\n" + "=" * 66)
-    if (week_ok and content_ok and coach_ok and threat_ok and journey_ok and om_ok and scope_ok and study_ok and practice_ok and review_ok and helpers_ok and mapping_ok and lichess_ok and classification_ok
+    if (new_ok and week_ok and content_ok and coach_ok and threat_ok and journey_ok and om_ok and scope_ok and study_ok and practice_ok and review_ok and helpers_ok and mapping_ok and lichess_ok and classification_ok
             and missed_ok and analysis_ok and tactics_ok and focus_ok and dup_ok and board_ok
             and online_ok):
         print("Alles in Ordnung.")

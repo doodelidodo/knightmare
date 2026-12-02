@@ -150,8 +150,11 @@ class Engine:
                 pass
         return self._engine
 
-    def analyse(self, board: chess.Board, multipv: int = 1, seconds: Optional[float] = None) -> list[dict]:
-        limit = chess.engine.Limit(time=seconds or self.seconds)
+    def analyse(self, board: chess.Board, multipv: int = 1, seconds: Optional[float] = None,
+                depth: Optional[int] = None) -> list[dict]:
+        # Mit depth endet die Suche an der Tiefe (oder spaetestens nach seconds) -
+        # das liefert vollstaendigere Varianten als ein reines Zeitlimit.
+        limit = chess.engine.Limit(time=seconds or self.seconds, depth=depth)
         with self._lock:
             for attempt in (1, 2):
                 try:

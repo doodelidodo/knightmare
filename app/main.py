@@ -29,7 +29,7 @@ from sqlalchemy import select as sa_select
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from . import __version__, coach, content, focus, journey, practice, progress, repertoire, review, stats, tactics
+from . import __version__, coach, drill, focus, journey, practice, progress, repertoire, review, sandbox, stats, tactics, vision
 from .analysis import ERROR_LABELS, MISSED_LABELS
 from .config import (
     SETUP_KEYS,
@@ -901,12 +901,14 @@ class TacticMoveBody(BaseModel):
     key: str = Field(max_length=90)
     moves: list[str] = Field(min_length=1, max_length=20)
     week: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")  # Wochen-Session (seit 1.20)
+    drill: Optional[str] = Field(default=None, max_length=40)  # Motiv-Drill (seit 2.0)
 
 
 class TacticRevealBody(BaseModel):
     day: date
     key: str = Field(max_length=90)
     week: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")  # Wochen-Session (seit 1.20)
+    drill: Optional[str] = Field(default=None, max_length=40)  # Motiv-Drill (seit 2.0)
 
 
 def _tactic_for_day(conn, day: date, key: str):
@@ -919,8 +921,17 @@ def _tactic_for_day(conn, day: date, key: str):
     return row
 
 
-def _tactic_row(day: date, key: str, week: Optional[str]):
-    """Aufgabe aus der Tagesauswahl - oder, mit week, aus der Wochen-Session."""
+def _tactic_row(day: date, key: str, week: Optional[str], drill_key: Optional[str] = None):
+    """Aufgabe aus der Tagesauswahl - oder, mit week, aus der Wochen-Session,
+    mit drill_key aus einem Motiv-Drill."""
+    if drill_key:
+        if not drill.has(db_engine, drill_key, key):
+            raise HTTPException(status_code=404, detail="not_in_drill")
+        with db_engine.connect() as conn:
+            row = conn.execute(sa_select(tactics.TACTICS).where(tactics.TACTICS.c.key == key)).first()
+        if row is None or row.status != "ready":
+            raise HTTPException(status_code=404, detail="not_found")
+        return row
     if week:
         if not coach.week_has(db_engine, week, key):
             raise HTTPException(status_code=404, detail="not_in_week")
@@ -930,8 +941,11 @@ def _tactic_row(day: date, key: str, week: Optional[str]):
         return _tactic_for_day(conn, day, key)
 
 
-def _finish_week(day: date, week: str, key: str, solved: bool) -> dict[str, object]:
-    counted = coach.record_week(db_engine, week, key, solved, day)
+def _finish_week(day: date, week: Optional[str], key: str, solved: bool,
+                 drill_key: Optional[str] = None) -> dict[str, object]:
+    """Ende einer Aufgabe in der Wochen-Session oder einem Motiv-Drill."""
+    counted = (drill.record(db_engine, drill_key, key, solved, day) if drill_key
+               else coach.record_week(db_engine, week, key, solved, day))
     with db_engine.connect() as conn:
         row = conn.execute(sa_select(tactics.TACTICS).where(tactics.TACTICS.c.key == key)).first()
     return {"counted": counted, "day_complete": False, "explain": tactics.explanation(row),
@@ -960,14 +974,14 @@ def tactics_move(body: TacticMoveBody) -> dict[str, object]:
     Aufdecken an den Browser."""
     trainer = tactics.get_trainer()
     day = _tactic_day(body.day)
-    row = _tactic_row(day, body.key, body.week)
+    row = _tactic_row(day, body.key, body.week, body.drill)
     try:
         res = tactics.check_move(trainer.engine, row, body.moves, trainer.settings)
     except tactics.MoveError as exc:
         raise HTTPException(status_code=400, detail=exc.code) from exc
-    if body.week:
+    if body.week or body.drill:
         if res["result"] in ("solved", "wrong"):
-            fin = _finish_week(day, body.week, body.key, res["result"] == "solved")
+            fin = _finish_week(day, body.week, body.key, res["result"] == "solved", body.drill)
             res["counted"] = fin["counted"]
             if res["result"] == "solved":
                 res.update(fin)
@@ -986,9 +1000,9 @@ def tactics_move(body: TacticMoveBody) -> dict[str, object]:
 @api.post("/tactics/reveal")
 def tactics_reveal(body: TacticRevealBody) -> dict[str, object]:
     day = _tactic_day(body.day)
-    _tactic_row(day, body.key, body.week)
-    if body.week:
-        return _finish_week(day, body.week, body.key, False)
+    _tactic_row(day, body.key, body.week, body.drill)
+    if body.week or body.drill:
+        return _finish_week(day, body.week, body.key, False, body.drill)
     return _finish(day, body.key, False)
 
 
@@ -1127,32 +1141,6 @@ def woodpecker_move(body: WoodMoveBody) -> dict[str, object]:
 
 
 # --------------------------------------------------------------------------
-# Fuers Video: die letzten 7 Tage als Momente (seit 1.19)
-# --------------------------------------------------------------------------
-@api.get("/content/week")
-def content_week(
-    offset: int = Query(default=0, ge=0, le=104),
-    days: int = Query(default=7, ge=1, le=31),
-    time_class: Optional[str] = TimeClassParam,
-    platform: Optional[str] = PlatformParam,
-    session: Session = Depends(get_session),
-) -> dict[str, object]:
-    return content.week(session, time_class=_clean_time_class(time_class),
-                        platform=_clean_platform(platform), offset=offset, days=days)
-
-
-@api.get("/content/moment/{move_id}")
-def content_moment(move_id: int, session: Session = Depends(get_session)) -> dict[str, object]:
-    """Stellung, Stockfish-Varianten und Export fuer ein Reel. Rechnet mit
-    der Trainings-Engine (eigener Prozess); online ohne Engine."""
-    eng = None if current_settings().online_mode else tactics.get_trainer().engine
-    result = content.moment(session, move_id, eng)
-    if not result.get("found"):
-        raise HTTPException(status_code=404, detail="move_not_found")
-    return result
-
-
-# --------------------------------------------------------------------------
 # Coach: die gefuehrte Tages-Session (seit 1.18)
 # --------------------------------------------------------------------------
 @api.get("/coach/week")
@@ -1206,6 +1194,7 @@ class RefuteBody(BaseModel):
     uci: str = Field(default="", max_length=5)
     reveal: bool = False
     week: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")  # Wochen-Session (seit 1.20)
+    drill: Optional[str] = Field(default=None, max_length=40)  # Motiv-Drill (seit 2.0)
 
 
 @api.post("/coach/refute")
@@ -1215,27 +1204,38 @@ def coach_refute(body: RefuteBody) -> dict[str, object]:
     haengt weiter nur an Schritt 2."""
     trainer = tactics.get_trainer()
     day = _tactic_day(body.day)
-    row = _tactic_row(day, body.key, body.week)
+    row = _tactic_row(day, body.key, body.week, body.drill)
     if not row.punish_uci:
         coach.ensure_punish(db_engine, trainer.engine, row)
-        row = _tactic_row(day, body.key, body.week)
+        row = _tactic_row(day, body.key, body.week, body.drill)
     try:
         res = coach.reveal_refutation(row, trainer.engine) if body.reveal else coach.check_refutation(trainer.engine, row, body.uci)
     except tactics.MoveError as exc:
         raise HTTPException(status_code=400, detail=exc.code) from exc
     outcome = {"good": "good", "bad": "bad", "revealed": "revealed"}[res["result"]]
-    res["counted"] = (coach.record_week_refute(db_engine, body.week, body.key, outcome) if body.week
-                      else coach.record_refute(db_engine, day, body.key, outcome))
+    if body.drill:
+        res["counted"] = drill.record_refute(db_engine, body.drill, body.key, outcome)
+    elif body.week:
+        res["counted"] = coach.record_week_refute(db_engine, body.week, body.key, outcome)
+    else:
+        res["counted"] = coach.record_refute(db_engine, day, body.key, outcome)
     return res
 
 
 @api.get("/coach/explain")
 def coach_explain(day: date, key: str = Query(max_length=90),
-                  week: Optional[str] = Query(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")) -> dict[str, object]:
+                  week: Optional[str] = Query(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
+                  drill_key: Optional[str] = Query(default=None, alias="drill", max_length=40)) -> dict[str, object]:
     """Die Erklaerung zu einer Aufgabe - erst, wenn sie geloest oder
     aufgedeckt ist (sonst stuende die Loesung vorher im Netzwerk)."""
     d = _tactic_day(day)
     trainer = tactics.get_trainer()
+    if drill_key:
+        row = _tactic_row(d, key, None, drill_key)
+        state = drill.result(db_engine, drill_key, key)
+        if state is None or state.result is None:
+            raise HTTPException(status_code=409, detail="not_finished")
+        return coach.explain(db_engine, trainer.engine, row)
     if week:
         row = _tactic_row(d, key, week)
         state = coach.week_result(db_engine, week, key)
@@ -1249,6 +1249,89 @@ def coach_explain(day: date, key: str = Query(max_length=90),
     if state is None or state.result is None:
         raise HTTPException(status_code=409, detail="not_finished")
     return coach.explain(db_engine, trainer.engine, row)
+
+
+# --------------------------------------------------------------------------
+# Motiv-Drill, Seh-Training, Ausprobieren (seit 2.0). Online gibt es keins
+# davon: dort fehlt das Training ganz, und Stockfish auf Zuruf fuer beliebig
+# viele Besucher waere eine offene Tuer.
+# --------------------------------------------------------------------------
+def _no_online() -> None:
+    if current_settings().online_mode:
+        raise HTTPException(status_code=403, detail="disabled")
+
+
+@api.get("/drill/themes")
+def drill_themes(day: Optional[date] = Query(default=None)) -> dict[str, object]:
+    _no_online()
+    trainer = tactics.get_trainer()
+    out = drill.overview(db_engine, trainer.settings, _tactic_day(day))
+    out["engine"] = trainer.engine.available
+    return out
+
+
+@api.get("/coach/drill")
+def coach_drill(theme: str = Query(max_length=20), day: Optional[date] = Query(default=None),
+                new: bool = Query(default=False)) -> dict[str, object]:
+    """Eine Serie Aufgaben zu einem Motiv im Coach-Format. new=1 startet eine
+    neue Runde (andere Aufgaben, wenn es welche gibt)."""
+    _no_online()
+    trainer = tactics.get_trainer()
+    if not trainer.enabled:
+        return {"mode": "drill", "theme": theme, "items": [], "preparing": False, "engine": False, "problem": "disabled"}
+    try:
+        data = drill.session(db_engine, trainer.engine, trainer.settings, theme, _tactic_day(day), new_round=new)
+    except tactics.MoveError as exc:
+        raise HTTPException(status_code=400, detail=exc.code) from exc
+    data["problem"] = None if trainer.engine.available else "no_engine"
+    return data
+
+
+@api.get("/vision")
+def vision_round() -> dict[str, object]:
+    """Eine Runde "Was haengt?" aus den eigenen Partien - ohne Engine."""
+    _no_online()
+    out = vision.build_round(db_engine, tactics.get_trainer().settings)
+    out["history"] = vision.history(db_engine)
+    return out
+
+
+class VisionResultBody(BaseModel):
+    day: date
+    correct: int = Field(ge=0, le=100)
+    total: int = Field(ge=1, le=100)
+    seconds: float = Field(default=0.0, ge=0, le=36000)
+
+
+@api.post("/vision/result")
+def vision_result(body: VisionResultBody) -> dict[str, object]:
+    _no_online()
+    vision.record(db_engine, _tactic_day(body.day), min(body.correct, body.total), body.total, body.seconds)
+    return vision.history(db_engine)
+
+
+@api.get("/vision/history")
+def vision_history() -> dict[str, object]:
+    _no_online()
+    return vision.history(db_engine)
+
+
+class SandboxBody(BaseModel):
+    fen: Optional[str] = Field(default=None, max_length=100)
+    moves: list[str] = Field(default_factory=list, max_length=sandbox.MAX_MOVES)
+    reply: bool = False
+
+
+@api.post("/sandbox")
+def sandbox_play(body: SandboxBody) -> dict[str, object]:
+    """Freies Brett: Zuege ab fen nachspielen, Stockfish bewertet die
+    Endstellung (und antwortet, mit reply). Speichert nichts."""
+    _no_online()
+    eng = tactics.get_trainer().engine
+    try:
+        return sandbox.play(eng if eng.available else None, body.fen, body.moves, reply=body.reply)
+    except tactics.MoveError as exc:
+        raise HTTPException(status_code=400, detail=exc.code) from exc
 
 
 app.include_router(api)

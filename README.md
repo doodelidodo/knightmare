@@ -72,7 +72,7 @@ the wrong thing.
 
 ## Then train it: one guided session a day
 
-Knowing *what* you get wrong is half of it. The **Training** tab is a daily
+Knowing *what* you get wrong is half of it. The **Train** tab starts with a daily
 session built from your own games — not a list of puzzles, but a short course
 with a beginning and an end:
 
@@ -124,48 +124,68 @@ in English and German. No language model, nothing leaves your computer.
 Puzzles are prepared after each run from the mistakes found, about a second of
 engine time per candidate, in a separate low-resource Stockfish process.
 
-## Highlights: the week as material for videos and reels
+## More than puzzles: three ways to practise interactively (2.0)
 
-The **Highlights** tab looks at the last 7 days (step back week by week) and
-ranks the moments that carry a story — not the most instructive mistakes, the
-ones with drama:
+The **Train** tab has four modes side by side: the daily session above, and
+three more that put you on the board instead of in front of a list.
 
-| Moment | When |
-| --- | --- |
-| **Collapse** | You were clearly better (65%+) and gave away 30+ points in one move. |
-| **Missed mate** | A forced mate (up to 5) was on the board. |
-| **Missed tactic** | A fork, discovered attack, skewer or pin was there, and you made a mistake instead. |
-| **Punished** | Your opponent gave away 20+ points and your very next move took it. |
-| **Not punished** | … and your next move gave it straight back. |
-| **Comeback** | Won or drawn from 20% or less. |
-| **Clock drama** | Lost on time in a winning position, or saved by the clock. |
+### What hangs? — board vision in two minutes
 
-Opponent moves are not stored, but their effect is: the jump between the
-evaluation after your move and before your next one. At most two moments per
-game, strongest first.
+Most club-level mistakes are not missing knowledge but a missing glance: a
+piece stands attacked and undefended, and you do not see it — at home
+(*missed a threat*) or at his (*left free material*). This trains exactly
+that glance, without an engine:
 
-Each moment comes with the position on a board (your move, Stockfish's move,
-the refutation), Stockfish's lines with the material balance, a hook and a
-caption suggestion, and buttons to copy the hook, the FEN, or the whole moment
-as JSON for a reel script (FEN, moves in SAN and UCI, evaluations, link). On
-top: the week in numbers and a rough outline for a video. "Last 7 days" is
-also a period on the analysis tab now.
+- Ten positions from **your own games**, you are to move. Tap every piece that
+  hangs — yours and his — then check.
+- *Hangs* means attacked, and either undefended or attacked by something
+  cheaper. Pawns and kings never count. A pinned attacker only counts along
+  its pin, a king only against undefended pieces.
+- About a third of the positions are "nothing hangs", so tapping something is
+  never a safe guess. Positions where you actually went wrong in the game
+  come first.
+- Feedback on the board: green = seen, orange = missed, red = not hanging,
+  with an arrow from the attacker. Score and time of every round are kept.
 
-### Present it live — and train it
+### Motif drill — one pattern in a row
 
-**▶ Present live** turns the highlights into a full-screen show in landscape,
-made for recording or streaming with OBS. A title card with the week in numbers,
-then each moment in up to three steps: the **puzzle** (position, side to move,
-a question for the viewers — press `C` for a 10-second countdown), **my move**
-(animated, with the reply that punished it), and **Stockfish** (the better line,
-animated). `Space`/`→` next, `←` back, `R` replay, `F` full screen, `Esc` exit;
-clicking the right or left half of the screen works too.
+The daily session mixes everything, which is right for repetition. When you
+know you keep walking into forks, you want eight forks in a row until the
+pattern sticks. Pick a motif from either axis of the analysis — what happens
+to you (hung a piece, missed a threat, walked into a fork, bad trade, allowed
+mate, let a win slip) or what you leave on the board (mate, fork,
+pin/skewer, discovered attack, free material). The list shows how often each
+happened in the last four weeks and recommends the most frequent one.
 
-**🎯 Train this week** puts the mistakes from those 7 days into the Training
-tab as their own session — the same two steps as every day (his answer, your
-move, then the explanation). Missing puzzles are prepared in the background.
-The first attempt counts for spaced repetition too, unless the puzzle was
-already counted in today's daily session.
+A round is up to eight of your prepared puzzles of that motif, due and new
+ones first, learned ones last, no position twice; "another round" takes
+different ones. Same steps as the session (his answer, your move,
+understand), and the first attempt counts for spaced repetition unless the
+puzzle was already counted today. Missing puzzles for a motif are prepared in
+the background from the last six months.
+
+### Try it out — a free board with Stockfish
+
+Every board with one of your mistakes (analysis, game report, puzzle
+explanations, What hangs?) has a **Try it out** button. It opens the position
+on a free board: move pieces yourself, and Stockfish immediately says what the
+move was worth — *Stockfish's first choice*, *good*, or *inaccurate / mistake /
+blunder, costs 24 points of win chance — Stockfish would have played Nf5*.
+With an evaluation bar, the best line on request, Stockfish answering your
+moves on request, back/forward through the move list, flip, and any FEN.
+Nothing is stored; it runs on the training engine (one thread), at depth 13.
+
+## The start page: Today
+
+**Today** shows what is worth doing — the daily session with its progress
+and streak, your last *What hangs?* round, the motif the drill recommends,
+your week (games, games without a blunder, the goal) and your last game with
+a link to its report. One tap starts each of them.
+
+Since 2.0 the navigation is **Today · Train · Games · Openings · Progress**.
+*Progress* is the former *My path* and *Analysis* on one page. The
+*Highlights* tab (weekly moments for videos, live presentation) was removed
+in 2.0; *train this week* lives on in the Train tab.
 
 ## See it on the board
 
@@ -194,11 +214,11 @@ middlegame, endgame. Pick one and you get:
   kept it.
 - **Every mistake** of the game, each with its board.
 
-## My path: progress you control
+## Progress: what you control
 
 Rating moves up and down by fifty points without your play changing, and
-treating every game as an exam makes you play tense. The **My path** tab (the
-start page) measures the process instead:
+treating every game as an exam makes you play tense. The top of the
+**Progress** tab measures the process instead:
 
 - **Before every move**: four questions — *What does he want? What can I do?
   Is it safe? His best answer?* Each of your mistakes is mapped to the one
@@ -252,17 +272,17 @@ matter how each site names the opening.
   60%); succeed with mate, a decisive advantage, or by keeping 85%+ for 15
   moves.
 - **Woodpecker** (a fixed set of your own puzzles in timed rounds) is still
-  in the API (`/api/woodpecker`) but no longer in the interface since 1.18;
-  the session replaced the mode switcher.
+  in the API (`/api/woodpecker`) but not in the interface; the motif drill is
+  the interactive successor.
 
-And on the analysis tab, **progress over the months**: accuracy per phase,
+And further down the Progress tab, **progress over the months**: accuracy per phase,
 how often you converted won positions, and how often you fell back into an
 opening habit — so you can see whether the practice works.
 
 ## And where to start: the focus card
 
 A dozen statistics still leave you guessing which one matters. The card at the
-top of the analysis tab picks **at most three points**, ranked by how many
+analysis part of the Progress tab picks **at most three points**, ranked by how many
 games they actually cost you:
 
 - **Convert won positions** — in how many of your losses you were clearly
@@ -403,7 +423,7 @@ least one of the two platforms.
 | `CHESS_TACTICS_MIN_CP` | `-300` | Skip positions that were already lost before the mistake. |
 | `CHESS_NTFY_URL` / `CHESS_NTFY_TOPIC` / `CHESS_NTFY_TOKEN` | – / `knightmare` / – | Weekly brief via ntfy, e.g. `https://ntfy.sh` or your own server. Off without a URL. |
 | `CHESS_BRIEF_HOUR` / `CHESS_BRIEF_CLICK_URL` | `18` / – | Sunday from this hour (local `TZ`); the link opened when you tap the notification. The brief follows `CHESS_TRAINING_*` if those name one platform and one time control. |
-| `CHESS_TRAINING_PLATFORMS` / `CHESS_TRAINING_TIME_CLASSES` | all | Train only from these games, e.g. `chesscom` / `rapid`. Applies to the whole Training tab (session, puzzles, convert). Puzzles already prepared from other games simply stop showing up. |
+| `CHESS_TRAINING_PLATFORMS` / `CHESS_TRAINING_TIME_CLASSES` | all | Train only from these games, e.g. `chesscom` / `rapid`. Applies to the whole Train tab (session, puzzles, convert, motif drill, What hangs?). Puzzles already prepared from other games simply stop showing up. |
 | `DATABASE_URL` | SQLite in `/app/data` | Postgres works too. |
 | `LICHESS_STUDY_TOKEN` | – | Optional. Copies your games into Lichess studies (see below). Needs the scopes `study:read` and `study:write`. |
 | `CHESS_STUDY_PLATFORMS` / `CHESS_STUDY_TIME_CLASSES` | `chesscom` / `rapid` | Which games go into the studies. |
@@ -468,9 +488,11 @@ GET  /api/repertoire/leaks?color=black        # opening mistakes you repeat
 GET  /api/repertoire/tree?color=white&key=... # explorer over your own games
 POST /api/repertoire/check                    # drill: is this move good enough here?
 GET  /api/progress                            # month by month: accuracy, conversion, habits
-GET  /api/content/week?offset=0              # highlights of the last 7 days
-GET  /api/content/moment/{move_id}            # position, Stockfish lines, reel export
 GET  /api/coach/week?offset=0                 # this week's mistakes as a session (solve with week=…)
+GET  /api/drill/themes                        # motifs: puzzles ready, mistakes in the last 4 weeks, suggestion
+GET  /api/coach/drill?theme=fork&new=0        # a motif drill as a session (solve with drill=…)
+GET  /api/vision   POST /api/vision/result    # a round of "What hangs?" and its score
+POST /api/sandbox                             # free board: {fen, moves, reply} -> evaluation, best line, reply
 GET  /api/coach/today  /api/coach/explain   POST /api/coach/refute  /api/coach/lesson  /api/coach/finish
 GET  /api/practice/convert   POST /api/practice/convert/move  /api/practice/convert/giveup
 GET  /api/woodpecker   POST /api/woodpecker/start  /api/woodpecker/move

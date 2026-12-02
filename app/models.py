@@ -287,6 +287,38 @@ class ChessWeekTask(SQLModel, table=True):
     updated_at: Optional[datetime] = Field(default=None)
 
 
+class ChessDrillTask(SQLModel, table=True):
+    """Ein Motiv-Drill (seit 2.0): eine feste Serie von Aufgaben zu einem Motiv,
+    etwa "Gabeln" oder "Figur eingestellt". drill = "<motiv>:<tag>:<runde>".
+    Beim ersten Aufruf wird die Auswahl festgeschrieben (eine Zeile pro
+    Aufgabe, result leer); hier steht dann, wie der erste Versuch ausging.
+    Die Aufgaben selbst sind die normalen chess_tactic-Zeilen."""
+
+    __tablename__ = "chess_drill_task"
+
+    drill: str = Field(primary_key=True, max_length=40)
+    key: str = Field(primary_key=True, max_length=90)
+    pos: int = Field(default=0)
+    result: Optional[str] = Field(default=None, max_length=10)          # solved | failed
+    refute_result: Optional[str] = Field(default=None, max_length=10)   # good | bad | revealed | skipped
+    updated_at: Optional[datetime] = Field(default=None)
+
+
+class ChessDrillRun(SQLModel, table=True):
+    """Eine abgeschlossene Runde Seh-Training (seit 2.0): wie viele Stellungen
+    richtig, wie lange. Fuer den Verlauf auf der Startseite."""
+
+    __tablename__ = "chess_drill_run"
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    day: date = Field(index=True)
+    kind: str = Field(default="vision", index=True, max_length=12)
+    correct: int = Field(default=0)
+    total: int = Field(default=0)
+    seconds: float = Field(default=0.0)
+    created_at: datetime = Field(default_factory=utc_now, nullable=False)
+
+
 class ChessPractice(SQLModel, table=True):
     """Uebungsstellungen jenseits der Taktik: "Gewinn verwerten" (kind=convert)
     und "Was droht?" (kind=threat). Wie bei den Aufgaben werden auch

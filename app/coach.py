@@ -780,7 +780,7 @@ _week_status: dict[str, Any] = {"preparing": None}
 
 
 def week_window(offset: int = 0, now: Optional[datetime] = None, days: int = 7) -> tuple[datetime, datetime]:
-    """Derselbe Zeitraum wie im Highlights-Reiter (content.week)."""
+    """Die letzten 7 Tage (bzw. offset Zeitraeume davor), rollend ab jetzt."""
     now = now or utc_now()
     end = now - timedelta(days=days * offset)
     return end - timedelta(days=days), end

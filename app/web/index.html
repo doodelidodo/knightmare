@@ -332,64 +332,6 @@
   .co-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); margin: 4px 0 8px; }
   .co-extra { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
   @media (max-width: 480px) { .co-lesson .q { font-size: 1.25rem; } }
-  /* --- Highlights (seit 1.19) ------------------------------------------- */
-  .wk-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 12px; }
-  .wk-nav .grow { flex: 1; }
-  .wk-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 6px 0 14px; }
-  .wk-tiles .kpi { padding: 12px 14px; }
-  .wk-video { padding: 12px 14px; border-radius: 12px; background: var(--surface-soft); margin: 4px 0 16px; }
-  .wk-video h3 { margin: 0; font-size: 1rem; color: var(--heading); }
-  .wk-video ol { margin: 8px 0 0; padding-left: 22px; font-size: 0.92rem; }
-  .wk-video li { margin: 3px 0; }
-  .wk-list { display: grid; gap: 14px; }
-  .wk-m { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; padding: 14px;
-          border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
-  .wk-board .mini { width: 100%; }
-  .wk-text p { margin: 4px 0; font-size: 0.92rem; }
-  .wk-hook { margin: 6px 0 2px; font-size: 1.2rem; color: var(--heading); line-height: 1.3; }
-  .wk-kind { display: inline-block; font-size: 0.76rem; font-weight: 700; border-radius: 999px; padding: 2px 10px;
-             border: 1px solid var(--border); color: var(--muted); }
-  .wk-kind.k-collapse, .wk-kind.k-unpunished { color: var(--bad); border-color: var(--bad); }
-  .wk-kind.k-punished, .wk-kind.k-comeback { color: var(--good); border-color: var(--good); }
-  .wk-kind.k-missed_mate, .wk-kind.k-missed_tactic, .wk-kind.k-clock { color: var(--accent); border-color: var(--accent); }
-  .wk-cap { font-style: italic; }
-  .wk-text .tac-actions { margin-top: 10px; }
-  .wk-text .tac-actions .btn { font-size: 0.82rem; padding: 6px 10px; text-decoration: none; }
-  .wk-table { overflow-x: auto; }
-  .wk-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  .wk-table th, .wk-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  .wk-table .res-win { color: var(--good); } .wk-table .res-loss { color: var(--bad); }
-  @media (max-width: 640px) { .wk-m { grid-template-columns: 1fr; } }
-  /* --- Praesentationsmodus (seit 1.20) ---------------------------------- */
-  .wk-live { flex-basis: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
-  .live { position: fixed; inset: 0; z-index: 80; background: var(--bg); color: var(--text); display: flex;
-          flex-direction: column; justify-content: center; outline: none; cursor: default; user-select: none; }
-  .live-wait { text-align: center; font-size: 1.4rem; color: var(--muted); }
-  .live-progress { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--border); }
-  .live-progress i { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
-  .live-keys { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--muted); opacity: 0.7; }
-  .live-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4vw; align-items: center; padding: 3vh 5vw; }
-  .live-board .mini { width: min(84vh, 54vw); border-radius: 10px; box-shadow: var(--shadow); }
-  .live-side { font-size: clamp(1rem, 1.6vw, 1.6rem); }
-  .live-side .wk-kind { font-size: 0.8em; padding: 4px 14px; }
-  .live-meta { color: var(--muted); margin: 10px 0 14px; font-size: 0.8em; }
-  .live-steps { margin-bottom: 18px; font-size: 0.7em; }
-  .live-ask { font-size: 1.7em; font-weight: 800; color: var(--heading); line-height: 1.2; margin: 6px 0 12px; }
-  .live-sub { color: var(--muted); margin: 6px 0; }
-  .live-good { color: var(--good); font-weight: 700; } .live-bad { color: var(--bad); font-weight: 700; font-size: 1.2em; }
-  .live-facts { padding-left: 1.2em; margin: 8px 0; } .live-facts li { margin: 4px 0; }
-  .live-cd { margin-top: 3vh; display: flex; align-items: baseline; gap: 16px; }
-  .live-cd b { font-size: 4.5em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .live-cd span { color: var(--muted); font-size: 1.1em; }
-  .live-card { text-align: center; padding: 4vh 6vw; }
-  .live-card h1 { font-size: clamp(2.4rem, 6vw, 5.5rem); margin: 8px 0; color: var(--heading); }
-  .live-brand { color: var(--accent); font-weight: 800; letter-spacing: 0.05em; font-size: clamp(1rem, 1.8vw, 1.6rem); }
-  .live-big { font-size: clamp(1.4rem, 2.6vw, 2.4rem); color: var(--heading); max-width: 26em; margin: 2vh auto; }
-  .live-tiles { display: flex; justify-content: center; gap: 2vw; flex-wrap: wrap; margin-top: 5vh; }
-  .live-tile { min-width: 12vw; padding: 2.2vh 2vw; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
-  .live-tile b { display: block; font-size: clamp(2rem, 4.4vw, 4.2rem); color: var(--heading); line-height: 1.05; }
-  .live-tile span { color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1.1rem); }
-  @media (max-aspect-ratio: 1/1) { .live-stage { grid-template-columns: 1fr; } .live-board .mini { width: min(92vw, 58vh); margin: 0 auto; } }
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--heading);
            color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 0.9rem; opacity: 0;
            transition: opacity 0.2s; pointer-events: none; z-index: 60; max-width: calc(100% - 32px); }
@@ -549,6 +491,76 @@
     .tac-dots { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
     .tac-dot { height: 28px; font-size: 11px; }
   }
+
+  /* --- 2.0: Heute, Trainingsmodi, Seh-Training, Motiv-Drill, Ausprobieren -- */
+  .modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+  .modes button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px;
+                  padding: 10px 8px; font-weight: 700; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .modes button .ic { font-size: 1.25rem; line-height: 1; }
+  .modes button small { font-weight: 500; color: var(--muted); font-size: 0.74rem; }
+  .modes button:hover { border-color: var(--accent); }
+  .modes button.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .modes button.on small { color: rgba(255, 255, 255, 0.85); }
+  @media (max-width: 560px) { .modes button small { display: none; } .modes button { font-size: 0.78rem; padding: 8px 4px; } }
+  .sq.pick::before, .sq.miss::before { content: ""; position: absolute; inset: 0; }
+  .sq.pick::before { background: rgba(79, 124, 255, 0.5); box-shadow: inset 0 0 0 0.8cqw rgba(79, 124, 255, 0.95); }
+  .sq.miss::before { background: rgba(229, 181, 103, 0.6); box-shadow: inset 0 0 0 0.8cqw rgba(214, 140, 20, 0.95); }
+  .board.tap .pc { cursor: pointer; }
+  .tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .tl-head h3 { margin: 0; font-size: 1.05rem; color: var(--heading); }
+  .tl-big { font-size: 1.15rem; line-height: 1.4; margin: 8px 0 10px; }
+  .tl-big b { color: var(--heading); }
+  .vs-list { margin: 6px 0 0; padding-left: 1.2em; font-size: 0.92rem; }
+  .vs-list li { margin: 3px 0; }
+  .vs-list li.mine { color: var(--bad); } .vs-list li.theirs { color: var(--good); } .vs-list li.wrong { color: var(--muted); }
+  .spark { display: flex; align-items: flex-end; gap: 3px; height: 38px; margin: 8px 0; }
+  .spark i { flex: 1; max-width: 18px; background: var(--accent); border-radius: 3px 3px 0 0; opacity: 0.8; min-height: 3px; }
+  .spark i.last { opacity: 1; background: var(--good); }
+  .dr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+  .dr-item { text-align: left; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 12px;
+             padding: 12px 14px; display: grid; gap: 4px; font: inherit; }
+  .dr-item:hover:not(:disabled) { border-color: var(--accent); }
+  .dr-item:disabled { opacity: 0.5; cursor: default; }
+  .dr-item b { color: var(--heading); font-size: 0.98rem; }
+  .dr-item span { color: var(--muted); font-size: 0.82rem; }
+  .dr-item.sug { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .dr-item .rec { color: var(--accent); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .dr-h { margin: 16px 0 0; font-size: 0.86rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sb-layout { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .sb-layout { grid-template-columns: 1fr; } }
+  .sb-board { display: flex; gap: 8px; align-items: stretch; }
+  .sb-board .board-wrap { flex: 1; margin: 0; }
+  .evalbar { width: 16px; border-radius: 8px; overflow: hidden; background: #1b1d22; position: relative; flex: none; }
+  .evalbar i { position: absolute; left: 0; right: 0; bottom: 0; background: #f4f6f8; transition: height 0.35s; }
+  .evalbar.flip i { top: 0; bottom: auto; }
+  .sb-eval { font-size: 1.6rem; font-weight: 800; color: var(--heading); line-height: 1.1; }
+  .sb-eval small { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .sb-verdict { margin: 8px 0; padding: 9px 12px; border-radius: 10px; background: var(--surface-soft); font-size: 0.95rem; }
+  .sb-verdict.good { color: var(--good); } .sb-verdict.bad { color: var(--bad); } .sb-verdict.warn { color: var(--warn); }
+  .sb-line { font-size: 0.92rem; margin: 6px 0; }
+  .sb-moves { display: flex; flex-wrap: wrap; gap: 2px 4px; font-size: 0.9rem; margin: 10px 0; max-height: 150px; overflow-y: auto; }
+  .sb-moves button { border: 0; background: none; color: var(--text); padding: 2px 5px; border-radius: 5px; font: inherit; }
+  .sb-moves button.cur { background: var(--accent); color: #fff; }
+  .sb-moves button.eng { color: var(--muted); }
+  .sb-moves .no { color: var(--muted); padding: 2px 0 2px 4px; }
+  .sb-opts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; margin: 8px 0; }
+  .sb-opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .sb-fen { display: flex; gap: 6px; margin-top: 10px; }
+  .sb-fen input { flex: 1; min-width: 0; font: inherit; font-size: 0.82rem; color: var(--text); background: var(--surface-soft);
+                  border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  .td-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .td-tile { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 16px;
+             padding: 16px 18px; display: grid; gap: 6px; font: inherit; box-shadow: var(--shadow); align-content: start; }
+  .td-tile:hover { border-color: var(--accent); }
+  .td-tile .ic { font-size: 1.6rem; line-height: 1; }
+  .td-tile b { font-size: 1.05rem; color: var(--heading); }
+  .td-tile span { color: var(--muted); font-size: 0.88rem; }
+  .td-tile .go { color: var(--accent); font-weight: 700; font-size: 0.88rem; margin-top: 4px; }
+  .td-tile.main { border-color: var(--accent); }
+  .td-tile .meter { height: 6px; border-radius: 3px; background: var(--surface-soft); overflow: hidden; }
+  .td-tile .meter i { display: block; height: 100%; background: var(--good); }
+  .td-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .mb .tac-actions { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -570,16 +582,17 @@
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab" type="button" data-view="journey" id="tabJourney"></button>
-    <button class="tab" type="button" data-view="analyse" id="tabAnalyse"></button>
-    <button class="tab" type="button" data-view="week" id="tabWeek"></button>
+    <button class="tab" type="button" data-view="today" id="tabToday"></button>
+    <button class="tab" type="button" data-view="train" id="tabTrain"></button>
     <button class="tab" type="button" data-view="games" id="tabGames"></button>
     <button class="tab" type="button" data-view="openings" id="tabOpenings"></button>
-    <button class="tab" type="button" data-view="train" id="tabTrain"></button>
+    <button class="tab" type="button" data-view="progress" id="tabProgress"></button>
   </nav>
 
   <div id="notes"></div>
   <div id="setup"></div>
+
+  <div id="viewToday" hidden><div id="tdBody"></div></div>
 
   <div class="chips" id="platformChips"></div>
   <div class="chips" id="classChips"></div>
@@ -602,14 +615,6 @@
     </div>
   </div>
 
-  <div id="viewWeek" hidden>
-    <div class="card">
-      <h2 id="wkTitle"></h2>
-      <p class="muted" id="wkIntro"></p>
-      <div class="wk-nav" id="wkNav"></div>
-      <div id="wkBody"></div>
-    </div>
-  </div>
 
   <div id="viewAnalyse">
 
@@ -728,6 +733,7 @@
   </div>
 
   <div id="viewTrain" hidden>
+    <div class="modes" id="coModes"></div>
     <div class="card" id="coCard">
       <div class="tac-top">
         <h2 id="coTitle"></h2>
@@ -1271,7 +1277,9 @@ function render() {
   // Partien und Eroeffnungen sind reine Auswertungen - die gibt es online auch.
   document.getElementById("tabTrain").hidden = online;
   document.getElementById("reBtn").closest(".toolbar").hidden = online;
-  if (online && view === "train") setView("analyse");
+  document.getElementById("tabToday").hidden = online;
+  document.getElementById("coModes").hidden = online;
+  if (online && (view === "train" || view === "today")) setView("progress");
   const syncBtn = document.getElementById("syncBtn");
   syncBtn.textContent = run && run.running ? L.running : L.sync;
   syncBtn.disabled = !!(run && run.running) || (data.status && data.status.configured === false);
@@ -1298,8 +1306,8 @@ function render() {
   renderGamesView();
   renderOpeningsView();
   renderJourney();
-  renderWeekView();
   renderProgress();
+  renderToday();
   renderFooter();
   renderTabs();
   renderSetup();
@@ -1466,7 +1474,7 @@ function boardBlock(id) {
       ${key("played", L.boardYou, d.played_san)}
       ${key("best", L.boardBest, d.best_san)}
       ${key("reply", L.boardReply, d.refutation_san)}
-    </ul></div>`;
+    </ul>${isOnline() ? "" : `<div class="tac-actions"><button type="button" class="btn" data-try="${id}">🔍 ${esc(tn().tryIt)}</button></div>`}</div>`;
 }
 function sqCenter(sq, white) {
   const f = sq.charCodeAt(0) - 97, r = Number(sq[1]) - 1;
@@ -1974,46 +1982,51 @@ I18N.de.tr = {
 };
 const tr = () => I18N[lang].tr;
 
-const VIEWS = ["journey", "analyse", "week", "games", "openings", "train"];
-let view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : store.get("knightmare.view", "journey");
-if (!VIEWS.includes(view)) view = "journey";
+// Seit 2.0: Heute (Start), Trainieren, Partien, Eroeffnungen, Fortschritt.
+// Alte Lesezeichen (#analyse, #journey, #week) landen beim Neuen.
+const VIEWS = ["today", "train", "games", "openings", "progress"];
+const OLD_VIEWS = { journey: "progress", analyse: "progress", week: "today" };
+let view = (() => {
+  const want = location.hash.slice(1) || store.get("knightmare.view", ONLINE_PATH ? "progress" : "today");
+  const v = OLD_VIEWS[want] || want;
+  return VIEWS.includes(v) ? v : "today";
+})();
 
 function renderTabs() {
-  const L = tr();
-  const items = tac.data ? tac.data.items : [];
+  const L = tr(), N = tn();
+  const items = co.dayData && co.dayData.items ? co.dayData.items : [];
   const done = items.filter((i) => i.result).length;
-  document.getElementById("tabAnalyse").textContent = L.tabAnalyse;
-  document.getElementById("tabJourney").textContent = tj().tab;
-  document.getElementById("viewJourney").hidden = view !== "journey";
-  document.getElementById("tabGames").textContent = tx().tabGames;
-  document.getElementById("tabWeek").textContent = tw().tab;
-  document.getElementById("viewWeek").hidden = view !== "week";
-  document.getElementById("tabOpenings").textContent = tx().tabOpenings;
-  document.getElementById("tabTrain").innerHTML = esc(L.tabTrain) +
+  document.getElementById("tabToday").textContent = N.tabs.today;
+  document.getElementById("tabTrain").innerHTML = esc(N.tabs.train) +
     (items.length ? `<span class="badge">${done}/${items.length}</span>` : "");
+  document.getElementById("tabGames").textContent = tx().tabGames;
+  document.getElementById("tabOpenings").textContent = tx().tabOpenings;
+  document.getElementById("tabProgress").textContent = N.tabs.progress;
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
-  document.getElementById("viewAnalyse").hidden = view !== "analyse";
+  document.getElementById("viewToday").hidden = view !== "today";
+  document.getElementById("viewJourney").hidden = view !== "progress";
+  document.getElementById("viewAnalyse").hidden = view !== "progress";
   document.getElementById("viewGames").hidden = view !== "games";
   document.getElementById("viewOpenings").hidden = view !== "openings";
   document.getElementById("viewTrain").hidden = view !== "train";
-  // Filter gehoeren zu den Auswertungen - im Training nur Laerm.
+  // Filter gehoeren zu den Auswertungen - im Training und auf der Startseite nur Laerm.
   ["platformChips", "classChips", "rangeChips"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.hidden = view === "train" || ((view === "journey" || view === "week") && id === "rangeChips");
+    if (el) el.hidden = view === "train" || view === "today";
   });
 }
 
 function setView(v) {
-  view = v;
-  store.set("knightmare.view", v);
-  history.replaceState(null, "", v === "journey" ? location.pathname + location.search : "#" + v);
+  view = OLD_VIEWS[v] || v;
+  store.set("knightmare.view", view);
+  history.replaceState(null, "", view === "today" ? location.pathname + location.search : "#" + view);
   renderTabs();
-  if (v === "train") renderTraining();
+  if (view === "train") renderTraining();
   else cancelDrag();
-  if (v === "games") renderGamesView();
-  if (v === "openings") renderOpeningsView();
-  if (v === "journey") renderJourney();
-  if (v === "week") renderWeekView();
+  if (view === "games") renderGamesView();
+  if (view === "openings") renderOpeningsView();
+  if (view === "progress") renderJourney();
+  if (view === "today") renderToday();
 }
 
 document.getElementById("tabs").addEventListener("click", (e) => {
@@ -2843,7 +2856,7 @@ async function loadJourney() {
 }
 
 function renderJourney() {
-  if (view !== "journey") return;
+  if (view !== "progress") return;
   const J = tj(), L = t();
   const sig = [timeClass, platform].join("|");
   if (jr.sig !== sig && !jr.loading) { jr.sig = sig; loadJourney(); }
@@ -3552,40 +3565,78 @@ const POINT_INDEX = { threat: 1, chance: 2, safe: 3, reply: 4 };
 
 // Zustand der Session und des einen Bretts.
 const co = { data: null, error: null, poll: null, stage: null, idx: 0, ex: null, cv: null, boards: new Map(),
-             mode: "day", weekOffset: 0 };
-// Koerper fuer die Loese-Aufrufe: Tag immer, in der Wochen-Session dazu die Woche.
+             mode: "day", weekOffset: 0, theme: null, newRound: false, dayData: null };
+// Modi des Reiters Trainieren (seit 2.0): day/week/drill laufen ueber die
+// Session-Oberflaeche; vision, sandbox und drillpick haben eigene.
+const SESSION_MODES = ["day", "week", "drill"];
+const isSet = () => co.mode === "week" || co.mode === "drill";   // Serie ohne Lektion und Verwertung
+// Koerper fuer die Loese-Aufrufe: Tag immer, dazu Woche bzw. Drill.
 function cbody(o) {
-  return { ...o, day: co.data ? co.data.day : localDay(), ...(co.mode === "week" && co.data ? { week: co.data.week } : {}) };
+  const extra = co.mode === "week" && co.data ? { week: co.data.week } : co.mode === "drill" && co.data ? { drill: co.data.drill } : {};
+  return { ...o, day: co.data ? co.data.day : localDay(), ...extra };
 }
-function weekQs() { return co.mode === "week" && co.data ? "&week=" + co.data.week : ""; }
-const bd = { board: null, white: true, legal: [], sel: null, last: null, marks: {}, hl: [], arrows: [], mover: "white", active: false, onMove: null };
+function weekQs() {
+  if (co.mode === "week" && co.data) return "&week=" + co.data.week;
+  if (co.mode === "drill" && co.data) return "&drill=" + encodeURIComponent(co.data.drill);
+  return "";
+}
+const bd = { board: null, white: true, legal: [], sel: null, last: null, marks: {}, hl: [], arrows: [], mover: "white", active: false, onMove: null, tap: null };
 // Alte Namen, die der Rest der Seite benutzt.
 const tac = { get data() { return co.data; }, get pos() { return co.ex; } };
 
 function loadTactics(keep = false) { return loadCoach(keep); }
 
-async function startWeekTraining(offset) {
-  co.mode = "week"; co.weekOffset = offset || 0;
-  co.data = null; co.ex = null; co.stage = null;
-  if (view !== "train") setView("train"); else renderTraining();
-  await loadCoach();
+function startWeekTraining(offset) {
+  co.weekOffset = offset || 0;
+  setMode("week");
 }
-function backToDay() {
-  co.mode = "day"; co.data = null; co.ex = null; co.stage = null;
-  renderTraining();
-  loadCoach();
+function backToDay() { setMode("day"); }
+
+// Moduswechsel im Reiter Trainieren.
+function setMode(mode, opts = {}) {
+  if (co.ex && co.ex.phase === "busy") return;
+  clearTimeout(co.poll);
+  cancelDrag();
+  co.mode = mode; co.ex = null; co.cv = null; co.stage = null; co.error = null;
+  if (SESSION_MODES.includes(mode)) co.data = null;
+  if (mode === "drill") { co.theme = opts.theme; co.newRound = !!opts.newRound; }
+  if (mode === "vision") vs.data = null;
+  if (mode === "sandbox" && opts.position) sbOpen(opts.position);
+  if (view !== "train") setView("train"); else renderTraining();
+  if (SESSION_MODES.includes(mode)) loadCoach();
+  if (mode === "vision") loadVision();
+  if (mode === "drillpick") loadDrillThemes();
+  if (mode === "sandbox") sbStart();
+  window.scrollTo(0, 0);
+}
+
+async function loadDay() {
+  try {
+    co.dayData = await api("coach/today?day=" + localDay());
+  } catch { /* Startseite zeigt dann eben nichts */ }
+  renderTabs();
+  if (view === "today") renderToday();
+  return co.dayData;
 }
 
 async function loadCoach(keep = false) {
   clearTimeout(co.poll);
+  if (!SESSION_MODES.includes(co.mode)) { loadDay(); return; }
+  const mode = co.mode;
   let d;
   try {
-    if (co.mode === "week") {
+    if (mode === "week") {
       d = await api("coach/week?offset=" + co.weekOffset);
+      d.day = localDay();
+    } else if (mode === "drill") {
+      d = await api(`coach/drill?theme=${encodeURIComponent(co.theme)}&day=${localDay()}${co.newRound ? "&new=1" : ""}`);
+      co.newRound = false;
       d.day = localDay();
     } else {
       d = await api("coach/today?day=" + localDay());
+      co.dayData = d;
     }
+    if (co.mode !== mode) return;
     co.error = null;
   } catch (err) {
     co.error = err.message;
@@ -3594,7 +3645,7 @@ async function loadCoach(keep = false) {
     return;
   }
   const prevKey = keep && co.ex ? co.ex.item.key : null;
-  const newDay = !co.data || co.data.day !== d.day || co.data.week !== d.week;
+  const newDay = !co.data || co.data.day !== d.day || co.data.week !== d.week || co.data.drill !== d.drill;
   co.data = d;
   renderTabs();
   if (!d.items.length) {
@@ -3604,6 +3655,7 @@ async function loadCoach(keep = false) {
     return;
   }
   if (co.mode === "week" && d.preparing) co.poll = setTimeout(() => loadCoach(true), 5000);
+  if (view === "today") renderToday();
   if (prevKey && !newDay) {
     // Die laufende Aufgabe behalten, nur Zaehler auffrischen.
     const item = d.items.find((i) => i.key === prevKey);
@@ -3639,10 +3691,15 @@ function setStage(s) {
 
 // Alles im Training neu zeichnen - nach Sprachwechsel oder Reiterwechsel.
 function renderTraining() {
-  const L = tc(), d = co.data;
-  const week = co.mode === "week";
-  $id("coTitle").textContent = week ? L.wk.title : L.title;
-  $id("coIntro").textContent = week ? (d && d.start ? L.wk.intro(date(d.start), date(d.end)) : L.wk.introShort) : L.intro;
+  renderModes();
+  if (co.mode === "vision") { renderVision(); return; }
+  if (co.mode === "sandbox") { renderSandbox(); return; }
+  if (co.mode === "drillpick") { renderDrillPick(); return; }
+  const L = tc(), N = tn(), d = co.data;
+  const week = co.mode === "week", drillMode = co.mode === "drill";
+  $id("coTitle").textContent = week ? L.wk.title : drillMode ? N.dr.title(N.themes[co.theme] ? N.themes[co.theme].name : co.theme) : L.title;
+  $id("coIntro").textContent = week ? (d && d.start ? L.wk.intro(date(d.start), date(d.end)) : L.wk.introShort)
+    : drillMode ? (N.themes[co.theme] ? N.themes[co.theme].how : "") : L.intro;
   $id("coIntro").hidden = !!(d && d.items.length && co.stage && co.stage !== "lesson");
   renderRail();
   renderHead();
@@ -3655,9 +3712,12 @@ function renderTraining() {
     else if (d.problem === "no_engine") html = esc(L.noEngine);
     else if (d.preparing) html = `${esc(L.preparing)}<br><span class="muted">${esc(L.preparingSub)}</span>`;
     else if (co.mode === "week") html = esc(L.wk.none);
+    else if (co.mode === "drill") html = esc(N.dr.none);
     else if (d.problem === "failed") html = esc(L.failed(d.error || ""));
     else html = esc(L.none);
-    body.innerHTML = `<div class="tac-empty">${html}</div>` + (co.mode === "week" ? `<div class="tac-actions" style="justify-content:center"><button type="button" class="btn" data-co="backDay">${esc(L.wk.back)}</button></div>` : "");
+    body.innerHTML = `<div class="tac-empty">${html}</div>` +
+      (co.mode === "week" ? `<div class="tac-actions" style="justify-content:center"><button type="button" class="btn" data-co="backDay">${esc(L.wk.back)}</button></div>` : "") +
+      (co.mode === "drill" ? `<div class="tac-actions" style="justify-content:center"><button type="button" class="btn" data-co="drillPick">${esc(N.dr.other)}</button></div>` : "");
     return;
   }
   if (!co.stage) co.stage = pickStage(d);
@@ -3672,6 +3732,7 @@ function renderHead() {
   const el = $id("coHead");
   if (!d || !d.items.length) { el.textContent = ""; return; }
   if (co.mode === "week") { el.textContent = L.wk.head(d.items.filter((i) => i.result).length, d.items.length, d.preparing); return; }
+  if (co.mode === "drill") { el.textContent = tn().dr.head(d.items.filter((i) => i.result).length, d.items.length, d.round); return; }
   const done = d.items.filter((i) => i.result).length;
   el.textContent = L.head(done, d.items.length, d.stats ? d.stats.streak : 0);
 }
@@ -3688,6 +3749,7 @@ function renderRail() {
   el.innerHTML = steps.map((s, i) =>
     `<button type="button" data-stage="${s.id}" class="${co.stage === s.id ? "on" : ""} ${s.done ? "done" : ""}"><span class="n">${s.done ? "✓" : i + 1}</span>${esc(s.label)}</button>`).join("") +
     (co.mode === "week" ? `<button type="button" data-co="backDay" class="co-back">${esc(L.wk.back)}</button>`
+      : co.mode === "drill" ? `<button type="button" data-co="drillPick" class="co-back">${esc(tn().dr.other)}</button>`
       : `<button type="button" data-co="weekTrain" class="co-back">${esc(L.wk.start)}</button>`);
 }
 
@@ -3720,6 +3782,7 @@ function drawBoard() {
     }
   }
   el.innerHTML = html;
+  el.classList.toggle("tap", !!bd.tap);
   if (ar) ar.innerHTML = bd.arrows.map((a) => arrow(a.uci, a.cls, white)).join("");
 }
 
@@ -3735,6 +3798,8 @@ function setBoard(fen, opts = {}) {
   bd.mover = opts.mover || (fen.split(" ")[1] === "b" ? "black" : "white");
   bd.active = !!opts.active;
   bd.onMove = opts.onMove || null;
+  // Tipp-Modus (Seh-Training): jedes Feld ist ein Knopf, es wird nicht gezogen.
+  bd.tap = opts.tap || null;
 }
 
 function ownPiece(p) {
@@ -3801,6 +3866,7 @@ $id("coBody").addEventListener("pointerdown", (e) => {
   cancelDrag();
   if (e.button != null && e.button > 0) return;
   const s = e.target.closest(".sq");
+  if (s && bd.tap) { e.preventDefault(); bd.tap(Number(s.dataset.i)); return; }
   if (!s || !bd.active) return;
   const i = Number(s.dataset.i);
   if (bd.sel != null && bd.sel !== i && isDest(bd.sel, i)) { e.preventDefault(); userMove(bd.sel, i); return; }
@@ -4206,7 +4272,7 @@ async function revealStep2() {
 }
 
 function refreshStats() {
-  if (co.mode === "week") return;
+  if (co.mode !== "day") return;
   api("coach/today?day=" + localDay()).then((d) => {
     if (co.data && d.day === co.data.day) { co.data.stats = d.stats; co.data.progress = d.progress; co.data.history = d.history; renderHead(); }
   }).catch(() => {});
@@ -4261,6 +4327,7 @@ function renderExplain() {
   setActions(`<button type="button" class="btn" data-co="playPlayed">${esc(L.xp.play.played)}</button>
     <button type="button" class="btn" data-co="playBest">${esc(L.xp.play.best)}</button>
     <button type="button" class="btn" data-co="practice">${esc(L.ex.again)}</button>
+    <button type="button" class="btn" data-co="tryEx">🔍 ${esc(tn().tryIt)}</button>
     <span class="grow"></span>
     <button type="button" class="btn primary" data-co="next">${esc(last ? L.ex.finish : L.ex.next)}</button>`);
 }
@@ -4348,7 +4415,7 @@ function nextExercise() {
 
 function finishSession() {
   const d = co.data;
-  if (co.mode === "week") { setStage("done"); return; }
+  if (isSet()) { setStage("done"); return; }
   if (!d.finished) { d.finished = true; apiJson("coach/finish", { day: d.day }).catch(() => {}); }
   setStage("done");
 }
@@ -4432,6 +4499,23 @@ async function convertGiveUp() {
 // --------------------------------------------------------------------------
 function renderDone() {
   const L = tc(), d = co.data, p = d.progress || {}, st = d.stats;
+  if (co.mode === "drill") {
+    const N = tn();
+    const solved = d.items.filter((i) => i.result === "solved").length;
+    $id("coBody").innerHTML = `<div class="co-done">
+        <div class="big">${solved === d.items.length ? "🏆" : "✓"}</div>
+        <h3>${esc(N.dr.doneTitle)}</h3>
+        <p style="margin:3px 0">${esc(L.done.sub(solved, d.items.length))}</p>
+        <p class="muted" style="margin-top:10px">${esc(N.dr.doneSub)}</p>
+        <div class="tac-actions" style="justify-content:center">
+          <button type="button" class="btn primary" data-co="drillAgain">${esc(N.dr.again)}</button>
+          <button type="button" class="btn" data-co="drillPick">${esc(N.dr.other)}</button>
+        </div>
+      </div>
+      <div class="tac-dots" id="coDots"></div>`;
+    renderDots();
+    return;
+  }
   if (co.mode === "week") {
     const solved = d.items.filter((i) => i.result === "solved").length;
     const good = d.items.filter((i) => i.refute_result === "good").length;
@@ -4474,7 +4558,12 @@ function renderDone() {
 // --------------------------------------------------------------------------
 $id("coRail").addEventListener("click", (e) => {
   const back = e.target.closest("[data-co]");
-  if (back) { if (back.dataset.co === "backDay") backToDay(); else startWeekTraining(0); return; }
+  if (back) {
+    if (back.dataset.co === "backDay") backToDay();
+    else if (back.dataset.co === "drillPick") setMode("drillpick");
+    else startWeekTraining(0);
+    return;
+  }
   const b = e.target.closest("[data-stage]");
   if (!b || (co.ex && co.ex.phase === "busy")) return;
   setStage(b.dataset.stage);
@@ -4487,6 +4576,8 @@ $id("coBody").addEventListener("click", async (e) => {
   const a = b.dataset.co, E = co.ex;
   if (a === "lessonDone") { lessonDone(); return; }
   if (a === "backDay") { backToDay(); return; }
+  if (a === "drillPick") { setMode("drillpick"); return; }
+  if (a === "drillAgain") { setMode("drill", { theme: co.theme, newRound: true }); return; }
   if (a === "weekTrain") { startWeekTraining(0); return; }
   if (a === "finish") { finishSession(); return; }
   if (!E) return;
@@ -4500,611 +4591,665 @@ $id("coBody").addEventListener("click", async (e) => {
   if (a === "playPlayed") { playExplain("played"); return; }
   if (a === "playBest") { playExplain("best"); return; }
   if (a === "giveup") { convertGiveUp(); return; }
+  if (a === "tryEx" && E.explain) {
+    const X = E.explain, ex = E.item.exercise;
+    openTry({ fen: ex.fen, orientation: ex.orientation, last: ex.last_move, played: X.played.uci, best: X.best.uci,
+              played_san: X.played.san, best_san: X.best.san });
+  }
 });
 
 // --------------------------------------------------------------------------
-// Highlights: die letzten 7 Tage als Rohstoff fuer Video und Reels (seit 1.19)
+// 2.0: Heute, Trainingsmodi, Seh-Training, Motiv-Drill, Ausprobieren
 // --------------------------------------------------------------------------
-const I18N_W = {
+const I18N_N = {
   en: {
-    tab: "Highlights", title: "Highlights of the week",
-    intro: "The last 7 days as material for videos and reels: the moments with drama, ranked. Each one with the position, Stockfish's lines and a hook — and the data for your reel script, ready to copy.",
-    prev: "← 7 days earlier", next: "7 days later →", loading: "Loading…", detailLoading: "Stockfish is looking at it…",
-    none: "No analysed games in these 7 days.", noMoments: "No moment with real drama this week — solid chess, boring reels.",
-    range: (a, b) => `${a} – ${b}`,
-    tiles: {
-      games: "games", record: (w, d, l) => `${w} wins · ${d} draws · ${l} losses`,
-      rating: "rating", ratingSub: (a, b) => `${a} → ${b}`,
-      acc: "accuracy", accSub: "average of your moves",
-      clean: "without a blunder", cleanSub: (n) => `of ${n} games`,
-      gifts: "gifts punished", giftsSub: (p, g) => `${p} of ${g} opponent blunders`,
+    tabs: { today: "Today", train: "Train", progress: "Progress" },
+    modes: {
+      day: ["📅", "Daily session", "your mistakes, spaced"],
+      vision: ["👁", "What hangs?", "board vision, 2 min"],
+      drill: ["🎯", "Motif drill", "one pattern in a row"],
+      sandbox: ["🔍", "Try it out", "free board + Stockfish"],
     },
-    kinds: {
-      collapse: "💥 Collapse", missed_mate: "♛ Missed mate", missed_tactic: "🎯 Missed tactic",
-      punished: "✅ Punished", unpunished: "🙈 Not punished", comeback: "🔄 Comeback", clock: "⏱ Clock drama",
+    themes: {
+      hanging: { name: "Hung a piece", how: "Positions where you moved a piece to a square where it was simply taken. First find his capture, then the safe move." },
+      threat: { name: "Missed a threat", how: "He attacked something and you did not notice. Trains question 1: what does he want?" },
+      fork_in: { name: "Walked into a fork", how: "Your move allowed a double attack. Find the fork, then the move that avoids it." },
+      trade: { name: "Bad trade", how: "You captured and came out behind. Count the exchange to the end." },
+      mate_in: { name: "Allowed mate", how: "Your move allowed a forced mate. Find the mate, then the defence." },
+      win: { name: "Let a win slip", how: "You were clearly winning and it got away. Find the move that keeps the advantage." },
+      mate: { name: "Find the mate", how: "A forced mate was on the board. Checks first." },
+      fork: { name: "Find the fork", how: "A double attack was available. Look for pieces that are loose or can be hit together." },
+      pin: { name: "Pins & skewers", how: "Two of his pieces stood on one line. Find the move that exploits it." },
+      discovered: { name: "Discovered attack", how: "Moving one piece unleashes another. Find it." },
+      material: { name: "Free material", how: "Something was hanging and you did not take it." },
     },
-    hook: {
-      collapse: (m) => `From ${ev(m.eval_before)} to ${ev(m.eval_after)} in ONE move.`,
-      missed_mate: (m) => `Mate in ${m.mate_in}. Can you find it?`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} on the board. Do you see it?`,
-      punished: (m, d) => d && d.last && d.last.san ? `He plays ${d.last.san}. What now?` : "He just blundered. What now?",
-      unpunished: () => "He hands me the game — and I?",
-      comeback: (m) => `${Math.round(m.lowest)} % winning chance. And then…`,
-      clock: (m) => (m.game.result === "loss" ? "Winning position. And then the clock." : "Lost position — but the clock…"),
+    dr: {
+      title: (n) => `Motif drill: ${n}`,
+      pickTitle: "Motif drill", pickIntro: "Up to eight of your own puzzles of one kind in a row — until the pattern sticks. The first attempt also counts for spaced repetition.",
+      groupError: "What happens to you", groupMissed: "What you leave on the board",
+      item: (recent, days, ready, open) => `${recent}× in ${days / 7} weeks · ${ready} ${ready === 1 ? "puzzle" : "puzzles"}${ready ? ` (${open} due)` : ""}`,
+      prepare: "No puzzles yet — prepared when you start.", empty: "No such mistakes yet.",
+      suggest: "Recommended", loading: "Loading motifs…", none: "No puzzles for this motif yet — they are being prepared from your games. This takes a few seconds per position.",
+      other: "Other motifs", again: "Another round", doneTitle: "Round complete",
+      doneSub: "Another round takes different puzzles of the same motif where there are enough.",
+      head: (d, n, r) => `Round ${r} · ${d}/${n}`,
     },
-    caption: {
-      collapse: (m) => `I played ${m.san}. What did I miss? 👀`,
-      missed_mate: (m) => `I played ${m.san} instead. 🤦 Solution at the end.`,
-      missed_tactic: (m) => `I played ${m.san}. Would you have seen it?`,
-      punished: (m) => `This time I saw it: ${m.san}. Would you?`,
-      unpunished: (m) => `I played ${m.san}. Look at what was there instead.`,
-      comeback: () => "Never resign too early. Would you have played on?",
-      clock: () => "Who else loses more to the clock than to the opponent?",
+    vs: {
+      title: "What hangs?", intro: "Positions from your own games, you are to move. Tap every piece that hangs — yours and his. Hanging = attacked and either undefended or attacked by something cheaper. Pawns and kings do not count.",
+      ask: (side) => `You are ${side}. Which pieces hang? Tap them, then check.`,
+      check: "Check", nothing: "Nothing hangs", next: "Next position", finish: "Finish",
+      right: "Correct — you saw everything.", rightNone: "Correct — nothing hangs here.", partly: "Not quite:",
+      mine: (P, sq, A, by) => `${P.Y} on ${sq} hangs: attacked by ${A.s} on ${by}.`,
+      theirs: (P, sq, A, by) => `Free to take: ${P.s} on ${sq} — with ${A.s} on ${by}.`,
+      wrongPick: (P, sq) => `${P.S} on ${sq} does not hang.`,
+      head: (i, n, c, tm) => `Position ${i}/${n} · ${c} correct · ${tm}`,
+      fromGame: (opp, d, mv) => `From your game vs ${opp} (${d}), move ${mv}.`, fromMistake: "You made a mistake in this position.",
+      onlyPieces: "Only knights, bishops, rooks and queens can hang here.",
+      doneTitle: "Round complete", doneSub: (c, n, tm) => `${c} of ${n} positions correct in ${tm}.`,
+      again: "New round", history: "Your last rounds", best: (c, n, tm) => `Best so far: ${c}/${n} in ${tm}`,
+      none: "Not enough analysed games yet for this exercise.", loading: "Choosing positions from your games…", tryIt: "Try it out",
     },
-    why: {
-      collapse: (m) => `Winning chance ${Math.round(m.win_before)} % → ${Math.round(m.win_after)} % with ${m.san}.`,
-      missed_mate: (m) => `A mate in ${m.mate_in} was on the board; you played ${m.san}.`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} was there; you played ${m.san} (${Math.round(m.win_before)} % → ${Math.round(m.win_after)} %).`,
-      punished: (m) => `His move gave away ${Math.round(m.gift)} points (${Math.round(m.win_before_gift)} % → ${Math.round(m.win_before)} %), and you took it with ${m.san}.`,
-      unpunished: (m) => `His move gave away ${Math.round(m.gift)} points, but ${m.san} gave it back (${Math.round(m.win_before)} % → ${Math.round(m.win_after)} %).`,
-      comeback: (m) => `At move ${m.move_number} you were down to ${Math.round(m.lowest)} % — and still ${m.game.result === "win" ? "won" : "drew"}.`,
-      clock: (m) => `Final position ${Math.round(m.final)} % for you — ${m.game.result === "loss" ? "lost on time" : "decided by the clock"}.`,
+    sb: {
+      title: "Try it out", intro: "Move pieces yourself — Stockfish rates every move immediately and, if you like, answers. Start position, a position from your games, or any FEN.",
+      fromMistake: (p, b) => `Position before your move ${p} (red). Stockfish preferred ${b} (green).`, fromPos: "Position from your training.",
+      undo: "↶ Back", reset: "⟲ Starting position", flip: "⇅ Flip", engineMove: "▶ Stockfish move", newGame: "Initial position",
+      auto: "Stockfish answers", showBest: "Show Stockfish's suggestion", fen: "Load a position (FEN)", load: "Load",
+      thinking: "Stockfish is thinking…", toMove: (s) => `${s} to move`, white: "White", black: "Black",
+      verdict: { top: "Stockfish's first choice.", good: "Good move.", inacc: (l) => `Inaccurate — costs ${l} points of win chance.`,
+                 mistake: (l) => `Mistake — costs ${l} points of win chance.`, blunder: (l) => `Blunder — costs ${l} points of win chance.` },
+      would: (s) => ` Stockfish would have played ${s}.`, replied: (s) => `Stockfish answers ${s}.`,
+      over: { checkmate: "Checkmate.", stalemate: "Stalemate.", insufficient: "Draw — not enough material.", repetition: "Draw by repetition.", fifty: "Draw — 50-move rule." },
+      line: "Best line", noEngine: "Stockfish is not available — moves are checked, but not rated.", winFor: (p) => `win chance White ${p} %`,
     },
-    meta: (o, d, r, n) => `vs ${o} · ${d} · ${r} · move ${n}`,
-    result: { win: "won", loss: "lost", draw: "draw" },
-    played: "You played", best: "Stockfish", reply: "Punished by", line: "Line",
-    sameBest: "— the best move.",
-    copyHook: "Copy hook", copyReel: "Copy reel data", copyFen: "Copy FEN", openGame: "Open game ↗", report: "Game report",
-    copied: "Copied.",
-    video: {
-      title: "Your video, roughly", intro: "A suggestion from this week's numbers — copy it and change what you like.",
-      copy: "Copy outline",
-      cold: (h) => `Cold open: ${h}`,
-      games: (n, w, d, l) => `The week: ${n} games, ${w}–${d}–${l}`,
-      moment: (k, h, o) => `${k}: ${h} (vs ${o})`,
-      stats: (acc, clean, n) => `Stockfish verdict: ${acc} % accuracy, ${clean} of ${n} games without a blunder`,
-      lesson: (q) => `Lesson of the week: “${q}”`,
-      next: "Next week: …",
+    td: {
+      title: "Today", sub: "What is worth doing today — about 15 minutes.",
+      session: "Daily session", sessionSub: (d, n) => `${d} of ${n} puzzles from your games`, streak: (n) => `${n}-day streak`,
+      start: "Start →", cont: "Continue →", doneTxt: "Done for today ✓", sessionNone: "No puzzles prepared yet.",
+      vision: "What hangs?", visionLast: (c, n, tm) => `Last round: ${c}/${n} in ${tm}`, visionNever: "Two minutes of board vision from your own positions.",
+      drill: "Motif drill", drillSug: (name, n) => `Suggestion: ${name} (${n}× in 4 weeks)`, drillNone: "Pick a pattern and train it in a row.",
+      sandbox: "Try it out", sandboxSub: "Free board with Stockfish: play your ideas and see what they are worth.",
+      week: "Your week", weekLine: (g, bf, goal) => `${g} games · ${bf} without a blunder · goal ${goal}`, weekNone: "No games this week yet.",
+      lastGame: "Your last game", openReport: "Open report →", go: "Go →",
+      result: { win: "won", loss: "lost", draw: "drawn" },
     },
-    gamesTitle: "All games of the week", head: ["Date", "Opponent", "Result", "Accuracy", "Swing", ""],
+    tryIt: "Try it out",
   },
   de: {
-    tab: "Highlights", title: "Highlights der Woche",
-    intro: "Die letzten 7 Tage als Rohstoff für Videos und Reels: die Momente mit Dramatik, nach Stärke sortiert. Jeder mit Stellung, Stockfish-Varianten und einem Hook – und den Daten für dein Reel-Skript zum Kopieren.",
-    prev: "← 7 Tage früher", next: "7 Tage später →", loading: "Lädt …", detailLoading: "Stockfish schaut es sich an …",
-    none: "Keine analysierten Partien in diesen 7 Tagen.", noMoments: "Kein Moment mit echter Dramatik diese Woche – solides Schach, langweilige Reels.",
-    range: (a, b) => `${a} – ${b}`,
-    tiles: {
-      games: "Partien", record: (w, d, l) => `${w} Siege · ${d} Remis · ${l} Niederlagen`,
-      rating: "Elo", ratingSub: (a, b) => `${a} → ${b}`,
-      acc: "Genauigkeit", accSub: "Schnitt deiner Züge",
-      clean: "ohne Patzer", cleanSub: (n) => `von ${n} Partien`,
-      gifts: "Geschenke genutzt", giftsSub: (p, g) => `${p} von ${g} Gegnerpatzern`,
+    tabs: { today: "Heute", train: "Trainieren", progress: "Fortschritt" },
+    modes: {
+      day: ["📅", "Tagessession", "deine Fehler, wiederholt"],
+      vision: ["👁", "Was hängt?", "Blick-Training, 2 Min."],
+      drill: ["🎯", "Motiv-Drill", "ein Muster am Stück"],
+      sandbox: ["🔍", "Ausprobieren", "freies Brett + Stockfish"],
     },
-    kinds: {
-      collapse: "💥 Absturz", missed_mate: "♛ Matt verpasst", missed_tactic: "🎯 Taktik verpasst",
-      punished: "✅ Bestraft", unpunished: "🙈 Nicht bestraft", comeback: "🔄 Comeback", clock: "⏱ Zeit-Drama",
+    themes: {
+      hanging: { name: "Figur eingestellt", how: "Stellungen, in denen du eine Figur auf ein Feld gezogen hast, wo sie einfach geschlagen wurde. Erst seinen Schlagzug finden, dann den sicheren Zug." },
+      threat: { name: "Drohung übersehen", how: "Er hatte etwas angegriffen, und du hast es nicht gesehen. Übt Frage 1: Was will er?" },
+      fork_in: { name: "In Gabel gelaufen", how: "Dein Zug hat einen Doppelangriff erlaubt. Finde die Gabel, dann den Zug, der sie vermeidet." },
+      trade: { name: "Schlechter Abtausch", how: "Du hast geschlagen und bist dabei draufgelegt. Den Abtausch bis zum Ende zählen." },
+      mate_in: { name: "Matt zugelassen", how: "Dein Zug hat ein erzwungenes Matt erlaubt. Finde das Matt, dann die Verteidigung." },
+      win: { name: "Gewinn verschenkt", how: "Du standest klar auf Gewinn, und er ist dir entglitten. Finde den Zug, der den Vorteil hält." },
+      mate: { name: "Matt finden", how: "Ein erzwungenes Matt lag auf dem Brett. Zuerst die Schachgebote prüfen." },
+      fork: { name: "Gabel finden", how: "Ein Doppelangriff war möglich. Suche lose Figuren und solche, die man zusammen treffen kann." },
+      pin: { name: "Fesselung & Spiess", how: "Zwei seiner Figuren standen auf einer Linie. Finde den Zug, der das ausnutzt." },
+      discovered: { name: "Abzugsangriff", how: "Ein Zug gibt eine zweite Figur frei. Finde ihn." },
+      material: { name: "Freies Material", how: "Etwas hing, und du hast es nicht genommen." },
     },
-    hook: {
-      collapse: (m) => `Von ${ev(m.eval_before)} auf ${ev(m.eval_after)} in EINEM Zug.`,
-      missed_mate: (m) => `Matt in ${m.mate_in}. Findest du es?`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} auf dem Brett. Siehst du sie?`,
-      punished: (m, d) => d && d.last && d.last.san ? `Er spielt ${d.last.san}. Was jetzt?` : "Er hat gerade gepatzt. Was jetzt?",
-      unpunished: () => "Er schenkt mir die Partie – und ich?",
-      comeback: (m) => `${Math.round(m.lowest)} % Gewinnchance. Und dann …`,
-      clock: (m) => (m.game.result === "loss" ? "Gewonnen gestanden. Und dann die Uhr." : "Verloren gestanden – aber die Uhr …"),
+    dr: {
+      title: (n) => `Motiv-Drill: ${n}`,
+      pickTitle: "Motiv-Drill", pickIntro: "Bis zu acht eigene Aufgaben derselben Art am Stück – bis das Muster sitzt. Der erste Versuch zählt auch für die Wiederholung.",
+      groupError: "Was dir passiert", groupMissed: "Was du liegen lässt",
+      item: (recent, days, ready, open) => `${recent}× in ${days / 7} Wochen · ${ready} ${ready === 1 ? "Aufgabe" : "Aufgaben"}${ready ? ` (${open} fällig)` : ""}`,
+      prepare: "Noch keine Aufgaben – werden beim Start vorbereitet.", empty: "Noch keine Fehler dieser Art.",
+      suggest: "Empfohlen", loading: "Motive werden geladen…", none: "Zu diesem Motiv gibt es noch keine Aufgaben – sie werden gerade aus deinen Partien vorbereitet. Das dauert ein paar Sekunden pro Stellung.",
+      other: "Andere Motive", again: "Noch eine Runde", doneTitle: "Runde geschafft",
+      doneSub: "Eine weitere Runde nimmt andere Aufgaben desselben Motivs, wenn es genug gibt.",
+      head: (d, n, r) => `Runde ${r} · ${d}/${n}`,
     },
-    caption: {
-      collapse: (m) => `Ich habe ${m.san} gespielt. Was habe ich übersehen? 👀`,
-      missed_mate: (m) => `Ich habe stattdessen ${m.san} gespielt. 🤦 Lösung am Schluss.`,
-      missed_tactic: (m) => `Ich habe ${m.san} gespielt. Hättest du es gesehen?`,
-      punished: (m) => `Diesmal habe ich es gesehen: ${m.san}. Du auch?`,
-      unpunished: (m) => `Ich habe ${m.san} gespielt. Schau, was stattdessen ging.`,
-      comeback: () => "Nie zu früh aufgeben. Hättest du weitergespielt?",
-      clock: () => "Wer verliert auch öfter gegen die Uhr als gegen den Gegner?",
+    vs: {
+      title: "Was hängt?", intro: "Stellungen aus deinen eigenen Partien, du bist am Zug. Tippe alle Figuren an, die hängen – deine und seine. Hängen = angegriffen und entweder ungedeckt oder von etwas Billigerem angegriffen. Bauern und Könige zählen nicht.",
+      ask: (side) => `Du spielst ${side}. Welche Figuren hängen? Antippen, dann prüfen.`,
+      check: "Prüfen", nothing: "Nichts hängt", next: "Nächste Stellung", finish: "Abschliessen",
+      right: "Richtig – alles gesehen.", rightNone: "Richtig – hier hängt nichts.", partly: "Nicht ganz:",
+      mine: (P, sq, A, by) => `${P.Y} auf ${sq} hängt: angegriffen ${("von " + A.d).replace("von dem ", "vom ")} auf ${by}.`,
+      theirs: (P, sq, A, by) => `Gratis zu holen: ${P.s} auf ${sq} – mit ${A.d} auf ${by}.`,
+      wrongPick: (P, sq) => `${P.S} auf ${sq} hängt nicht.`,
+      head: (i, n, c, tm) => `Stellung ${i}/${n} · ${c} richtig · ${tm}`,
+      fromGame: (opp, d, mv) => `Aus deiner Partie gegen ${opp} (${d}), Zug ${mv}.`, fromMistake: "In dieser Stellung hast du in der Partie danebengegriffen.",
+      onlyPieces: "Hängen können hier nur Springer, Läufer, Türme und Damen.",
+      doneTitle: "Runde geschafft", doneSub: (c, n, tm) => `${c} von ${n} Stellungen richtig, in ${tm}.`,
+      again: "Neue Runde", history: "Deine letzten Runden", best: (c, n, tm) => `Bisher am besten: ${c}/${n} in ${tm}`,
+      none: "Noch zu wenige analysierte Partien für diese Übung.", loading: "Stellungen aus deinen Partien werden ausgesucht…", tryIt: "Ausprobieren",
     },
-    why: {
-      collapse: (m) => `Gewinnchance ${Math.round(m.win_before)} % → ${Math.round(m.win_after)} % mit ${m.san}.`,
-      missed_mate: (m) => `Ein Matt in ${m.mate_in} stand auf dem Brett; du hast ${m.san} gespielt.`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} war da; du hast ${m.san} gespielt (${Math.round(m.win_before)} % → ${Math.round(m.win_after)} %).`,
-      punished: (m) => `Sein Zug hat ${Math.round(m.gift)} Punkte verschenkt (${Math.round(m.win_before_gift)} % → ${Math.round(m.win_before)} %), und du hast mit ${m.san} zugegriffen.`,
-      unpunished: (m) => `Sein Zug hat ${Math.round(m.gift)} Punkte verschenkt, aber ${m.san} gab es zurück (${Math.round(m.win_before)} % → ${Math.round(m.win_after)} %).`,
-      comeback: (m) => `Im ${m.move_number}. Zug warst du bei ${Math.round(m.lowest)} % – und hast trotzdem ${m.game.result === "win" ? "gewonnen" : "remis gehalten"}.`,
-      clock: (m) => `Schlussstellung ${Math.round(m.final)} % für dich – ${m.game.result === "loss" ? "auf Zeit verloren" : "die Uhr hat entschieden"}.`,
+    sb: {
+      title: "Ausprobieren", intro: "Zieh selbst – Stockfish bewertet jeden Zug sofort und antwortet auf Wunsch. Startstellung, eine Stellung aus deinen Partien oder ein beliebiges FEN.",
+      fromMistake: (p, b) => `Stellung vor deinem Zug ${p} (rot). Stockfish hätte ${b} gespielt (grün).`, fromPos: "Stellung aus deinem Training.",
+      undo: "↶ Zurück", reset: "⟲ Ausgangsstellung", flip: "⇅ Drehen", engineMove: "▶ Stockfish-Zug", newGame: "Grundstellung",
+      auto: "Stockfish antwortet", showBest: "Stockfish-Vorschlag zeigen", fen: "Stellung laden (FEN)", load: "Laden",
+      thinking: "Stockfish rechnet…", toMove: (s) => `${s} am Zug`, white: "Weiss", black: "Schwarz",
+      verdict: { top: "Stockfishs erste Wahl.", good: "Guter Zug.", inacc: (l) => `Ungenau – kostet ${l} Punkte Gewinnchance.`,
+                 mistake: (l) => `Fehler – kostet ${l} Punkte Gewinnchance.`, blunder: (l) => `Patzer – kostet ${l} Punkte Gewinnchance.` },
+      would: (s) => ` Stockfish hätte ${s} gespielt.`, replied: (s) => `Stockfish antwortet ${s}.`,
+      over: { checkmate: "Schachmatt.", stalemate: "Patt.", insufficient: "Remis – zu wenig Material.", repetition: "Remis durch Wiederholung.", fifty: "Remis – 50-Züge-Regel." },
+      line: "Beste Fortsetzung", noEngine: "Stockfish ist nicht verfügbar – Züge werden geprüft, aber nicht bewertet.", winFor: (p) => `Gewinnchance Weiss ${p} %`,
     },
-    meta: (o, d, r, n) => `gegen ${o} · ${d} · ${r} · Zug ${n}`,
-    result: { win: "gewonnen", loss: "verloren", draw: "remis" },
-    played: "Du spieltest", best: "Stockfish", reply: "Bestraft durch", line: "Variante",
-    sameBest: "– der beste Zug.",
-    copyHook: "Hook kopieren", copyReel: "Reel-Daten kopieren", copyFen: "FEN kopieren", openGame: "Partie öffnen ↗", report: "Partiebericht",
-    copied: "Kopiert.",
-    video: {
-      title: "Dein Video, grob", intro: "Ein Vorschlag aus den Zahlen der Woche – kopieren und ändern, was du willst.",
-      copy: "Gerüst kopieren",
-      cold: (h) => `Cold Open: ${h}`,
-      games: (n, w, d, l) => `Die Woche: ${n} Partien, ${w}–${d}–${l}`,
-      moment: (k, h, o) => `${k}: ${h} (gegen ${o})`,
-      stats: (acc, clean, n) => `Stockfish-Fazit: ${acc} % Genauigkeit, ${clean} von ${n} Partien ohne Patzer`,
-      lesson: (q) => `Lehre der Woche: «${q}»`,
-      next: "Nächste Woche: …",
+    td: {
+      title: "Heute", sub: "Was sich heute lohnt – etwa 15 Minuten.",
+      session: "Tagessession", sessionSub: (d, n) => `${d} von ${n} Aufgaben aus deinen Partien`, streak: (n) => `${n} Tage in Folge`,
+      start: "Starten →", cont: "Weiter →", doneTxt: "Heute erledigt ✓", sessionNone: "Noch keine Aufgaben vorbereitet.",
+      vision: "Was hängt?", visionLast: (c, n, tm) => `Letzte Runde: ${c}/${n} in ${tm}`, visionNever: "Zwei Minuten Blick-Training mit deinen eigenen Stellungen.",
+      drill: "Motiv-Drill", drillSug: (name, n) => `Vorschlag: ${name} (${n}× in 4 Wochen)`, drillNone: "Ein Muster wählen und am Stück üben.",
+      sandbox: "Ausprobieren", sandboxSub: "Freies Brett mit Stockfish: spiel deine Ideen und sieh, was sie taugen.",
+      week: "Deine Woche", weekLine: (g, bf, goal) => `${g} Partien · ${bf} ohne Patzer · Ziel ${goal}`, weekNone: "Diese Woche noch keine Partie.",
+      lastGame: "Deine letzte Partie", openReport: "Bericht öffnen →", go: "Los →",
+      result: { win: "gewonnen", loss: "verloren", draw: "remis" },
     },
-    gamesTitle: "Alle Partien der Woche", head: ["Datum", "Gegner", "Ergebnis", "Genauigkeit", "Ausschlag", ""],
+    tryIt: "Ausprobieren",
   },
 };
-const tw = () => I18N_W[lang];
-const wk = { sig: null, data: null, loading: false, error: null, offset: 0, details: new Map(), queue: [] };
+const tn = () => I18N_N[lang];
+const mmss = (sec) => { const s = Math.max(0, Math.round(sec)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const PIECE_OK = new Set(["n", "b", "r", "q"]);
 
-// Bewertung in Bauern aus eigener Sicht. Die Analyse begrenzt auf +-10 -
-// dort steht meist ein Matt oder eine ganze Figur mehr, also "+10" ohne Komma.
-function ev(p) {
-  if (p == null) return "?";
-  const sign = p > 0 ? "+" : p < 0 ? "−" : "±";
-  return Math.abs(p) >= 10 ? sign + "10" : sign + Math.abs(p).toFixed(1);
+// --- Modus-Leiste -----------------------------------------------------------
+function modeGroup() {
+  if (co.mode === "week") return "day";
+  if (co.mode === "drillpick") return "drill";
+  return co.mode;
 }
-function motifName(m) {
-  const n = { fork: { de: "Eine Gabel", en: "A fork" }, discovered: { de: "Ein Abzug", en: "A discovered attack" },
-              skewer: { de: "Ein Spiess", en: "A skewer" }, pin: { de: "Eine Fesselung", en: "A pin" } };
-  return (n[m] || { de: "Eine Taktik", en: "A tactic" })[lang];
+function renderModes() {
+  const N = tn(), g = modeGroup();
+  $id("coModes").innerHTML = ["day", "vision", "drill", "sandbox"].map((m) => {
+    const [ic, name, sub] = N.modes[m];
+    return `<button type="button" data-mode="${m}" class="${g === m ? "on" : ""}"><span class="ic">${ic}</span>${esc(name)}<small>${esc(sub)}</small></button>`;
+  }).join("");
 }
-function weekQuery() {
-  const parts = ["offset=" + wk.offset];
-  if (timeClass !== "all") parts.push("time_class=" + timeClass);
-  if (platform !== "all") parts.push("platform=" + platform);
-  return "?" + parts.join("&");
+$id("coModes").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (!b) return;
+  const m = b.dataset.mode;
+  if (m === "drill") setMode("drillpick");
+  else setMode(m);
+});
+
+// Gemeinsamer Rahmen der eigenen Modi: Titel, Einleitung, Kopf, Rail leer.
+function frame(title, intro, head = "") {
+  $id("coTitle").textContent = title;
+  $id("coIntro").textContent = intro;
+  $id("coIntro").hidden = !intro;
+  $id("coHead").textContent = head;
+  $id("coRail").innerHTML = "";
 }
 
-async function loadWeek() {
-  const sig = weekQuery();
-  wk.sig = sig; wk.loading = true; wk.error = null;
-  renderWeekView();
-  try {
-    const d = await api("content/week" + sig);
-    if (wk.sig !== sig) return;
-    wk.data = d;
-  } catch (err) { if (wk.sig === sig) wk.error = err.message; }
-  wk.loading = false;
-  renderWeekView();
-  // Details nacheinander laden - die Engine rechnet ohnehin eins nach dem anderen.
-  if (wk.data && wk.sig === sig) {
-    for (const m of wk.data.moments) {
-      if (wk.sig !== sig) return;
-      if (!m.move_id || wk.details.has(m.move_id)) continue;
-      wk.details.set(m.move_id, "loading");
-      try { wk.details.set(m.move_id, await api(`content/moment/${m.move_id}`)); }
-      catch { wk.details.set(m.move_id, "error"); }
-      fillMoment(m);
-    }
+// --------------------------------------------------------------------------
+// Seh-Training "Was haengt?"
+// --------------------------------------------------------------------------
+const vs = { data: null, error: null, i: 0, picks: new Set(), checked: false, results: [], t0: 0, spent: 0, hist: null, saved: false };
+
+async function loadVision() {
+  vs.data = null; vs.error = null; vs.i = 0; vs.results = []; vs.picks = new Set(); vs.checked = false; vs.spent = 0; vs.saved = false;
+  if (co.mode === "vision") renderTraining();
+  try { vs.data = await api("vision"); vs.hist = vs.data.history; }
+  catch (err) { vs.error = err.message; }
+  vs.t0 = Date.now();
+  if (co.mode === "vision") renderTraining();
+}
+function vsElapsed() { return vs.spent + (vs.checked || !vs.t0 ? 0 : (Date.now() - vs.t0) / 1000); }
+function vsItem() { return vs.data && vs.data.items[vs.i]; }
+function vsSolution(it) {
+  const m = new Map();
+  it.mine.forEach((x) => m.set(sqIndex(x.square), { ...x, side: "mine" }));
+  it.theirs.forEach((x) => m.set(sqIndex(x.square), { ...x, side: "theirs" }));
+  return m;
+}
+
+function renderVision() {
+  const N = tn().vs;
+  const d = vs.data, body = $id("coBody");
+  frame(N.title, !d || (vs.i === 0 && !vs.checked) ? N.intro : "");
+  if (vs.error) { body.innerHTML = `<div class="note err">${esc(vs.error)}</div>`; return; }
+  if (!d) { body.innerHTML = `<div class="tac-empty">${esc(N.loading)}</div>`; return; }
+  if (!d.items.length) { body.innerHTML = `<div class="tac-empty">${esc(N.none)}</div>`; return; }
+  if (vs.i >= d.items.length) { renderVisionDone(); return; }
+  const it = vsItem(), g = it.game || {};
+  const correct = vs.results.filter(Boolean).length;
+  $id("coHead").textContent = N.head(vs.i + 1, d.items.length, correct, mmss(vsElapsed()));
+  const dots = d.items.map((_, k) => {
+    const r = vs.results[k];
+    return `<span class="tac-dot ${r === true ? "solved" : r === false ? "failed" : ""} ${k === vs.i ? "cur" : ""}">${r === true ? "✓" : r === false ? "✗" : k + 1}</span>`;
+  }).join("");
+  body.innerHTML = `<div class="tac-dots">${dots}</div>
+    <div class="co-ask">${esc(N.ask(tc().side(it.orientation)))}</div>
+    ${boardHtml()}
+    <div class="tac-msg" id="coMsg"></div>
+    <div class="tac-actions" id="coActions"></div>
+    <p class="muted" style="font-size:0.82rem;margin-top:10px">${esc(N.fromGame(g.opponent || "?", g.played_at ? date(g.played_at) : "", g.move_number || "?"))}</p>`;
+  setBoard(it.fen, { white: it.orientation !== "black", last: it.last, tap: vsTap });
+  vsPaint();
+  vsActions();
+  if (vs.checked) vsFeedback();
+}
+
+function vsPaint() {
+  const it = vsItem();
+  if (!it) return;
+  bd.marks = {}; bd.arrows = [];
+  if (!vs.checked) {
+    vs.picks.forEach((i) => { bd.marks[i] = "pick"; });
+  } else {
+    const sol = vsSolution(it);
+    sol.forEach((x, i) => {
+      bd.marks[i] = vs.picks.has(i) ? "good" : "miss";
+      bd.arrows.push({ uci: x.by + x.square, cls: x.side === "mine" ? "reply" : "best" });
+    });
+    vs.picks.forEach((i) => { if (!sol.has(i)) bd.marks[i] = "bad"; });
   }
+  drawBoard();
 }
 
-function renderWeekView() {
-  const W = tw(), el = $id("wkBody");
-  if (!el) return;
-  $id("wkTitle").textContent = W.title;
-  $id("wkIntro").textContent = W.intro;
-  if (view === "week" && wk.sig !== weekQuery() && !wk.loading) { loadWeek(); return; }
-  const d = wk.data;
-  const nav = (d ? `<span class="muted">${esc(W.range(date(d.start), date(d.end)))}</span>` : "") +
-    `<span class="grow"></span><button class="btn" type="button" data-wk="prev">${esc(W.prev)}</button>` +
-    `<button class="btn" type="button" data-wk="next" ${wk.offset === 0 ? "disabled" : ""}>${esc(W.next)}</button>`;
-  const trainN = d && d.summary ? (d.summary.blunders || 0) + (d.summary.mistakes || 0) : 0;
-  const L2 = tl();
-  $id("wkNav").innerHTML = nav + (d && d.summary && d.summary.games ? `<div class="wk-live">
-      <button class="btn primary" type="button" data-wklive="present" ${d.moments.length ? "" : "disabled"}>${esc(L2.present)}</button>
-      <button class="btn" type="button" data-wklive="train" ${trainN ? "" : "disabled"}>${esc(trainN ? L2.train(trainN) : L2.trainNone)}</button>
-    </div>` : "");
-  if (wk.error) { el.innerHTML = `<p class="note err">${esc(wk.error)}</p>`; return; }
-  if (!d || (wk.loading && !d)) { el.innerHTML = `<p class="muted">${esc(W.loading)}</p>`; return; }
-  const s = d.summary;
-  if (!s.games) { el.innerHTML = `<p class="muted">${esc(W.none)}</p>`; return; }
-  const T = W.tiles;
-  const tile = (n, h, p) => `<div class="kpi"><div class="num">${esc(n)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
-  const delta = s.rating_start != null && s.rating_end != null ? s.rating_end - s.rating_start : null;
-  const tiles = [
-    tile(s.games, T.games, T.record(s.wins, s.draws, s.losses)),
-    s.rating_end != null ? tile((delta > 0 ? "+" : delta < 0 ? "−" : "±") + Math.abs(delta || 0), T.rating, T.ratingSub(s.rating_start, s.rating_end)) : "",
-    s.accuracy != null ? tile(num(s.accuracy, 0) + " %", T.acc, T.accSub) : "",
-    tile(s.blunder_free, T.clean, T.cleanSub(s.games)),
-    s.gifts ? tile(`${s.punished}/${s.gifts}`, T.gifts, T.giftsSub(s.punished, s.gifts)) : "",
-  ].join("");
-  const moments = d.moments.length
-    ? d.moments.map((m, i) => `<div class="wk-m" id="wkm${i}" data-wki="${i}">${momentHtml(m, i)}</div>`).join("")
-    : `<p class="muted">${esc(W.noMoments)}</p>`;
-  el.innerHTML = `<div class="kpis wk-tiles">${tiles}</div>
-    ${d.moments.length ? videoHtml(d) : ""}
-    <div class="wk-list">${moments}</div>
-    ${gamesHtml(d)}`;
+function vsActions() {
+  const N = tn().vs, last = vs.data && vs.i >= vs.data.items.length - 1;
+  const html = vs.checked
+    ? `<button type="button" class="btn" data-vs="try">${esc(N.tryIt)}</button><span class="grow"></span>
+       <button type="button" class="btn primary" data-vs="next">${esc(last ? N.finish : N.next)}</button>`
+    : `<span class="grow"></span><button type="button" class="btn primary" data-vs="check">${esc(vs.picks.size ? N.check : N.nothing)}</button>`;
+  $id("coActions").innerHTML = html;
 }
 
-function momentHtml(m, i) {
-  const W = tw(), det = wk.details.get(m.move_id);
-  const g = m.game;
-  const hook = W.hook[m.kind](m, det && det !== "loading" && det !== "error" ? det : null);
-  let board = `<p class="muted">${esc(W.detailLoading)}</p>`, lines = "";
-  if (det === "error") board = "";
-  else if (det && det !== "loading") {
-    const best = det.best && !det.best.same ? det.best.uci : null;
-    const bd2 = { fen: det.fen, orientation: det.orientation, last: det.last ? det.last.uci : null,
-                  played: det.best && det.best.same ? null : det.played.uci,
-                  best: det.best && det.best.same ? det.played.uci : best,
-                  refutation: det.refutation && det.win_after < 50 ? det.refutation.uci : null, consistent: true };
-    board = miniBoard(bd2, "wk" + i);
-    const row = (cls, label, san, extra) => `<li class="${cls}"><b>${esc(label)}</b> <span class="san">${esc(san)}</span>${extra || ""}</li>`;
-    const lf = (l) => (l && l.line ? ` <span class="muted">· ${esc(factText(l.line))}</span>` : "");
-    lines = `<ul class="co-facts">
-      ${row("played", W.played, det.played.san, det.best && det.best.same ? ` ${esc(W.sameBest)}` : "")}
-      ${det.refutation && det.win_after < 50 ? row("reply", W.reply, det.refutation.san, lf(det.refutation)) : ""}
-      ${det.best && !det.best.same ? row("best", W.best, det.best.san, lf(det.best)) : ""}
-    </ul>`;
+function vsTap(i) {
+  if (vs.checked) return;
+  const p = bd.board[i];
+  if (!p || !PIECE_OK.has(p.toLowerCase())) {
+    if (p) { const m = $id("coMsg"); if (m) { m.className = "tac-msg"; m.textContent = tn().vs.onlyPieces; } }
+    return;
   }
-  const pct = (v) => Math.max(0, Math.min(100, Math.round(v || 0)));
-  const swing = m.win_before != null ? `<div class="co-win"><div class="track"><i style="width:${pct(m.kind === "punished" || m.kind === "unpunished" ? m.win_before_gift : m.win_before)}%"></i><i class="after" style="width:${pct(m.kind === "punished" ? m.win_before : m.win_after)}%"></i></div><span><b>${ev(m.kind === "punished" || m.kind === "unpunished" ? m.eval_before_gift : m.eval_before)}</b> → <b>${ev(m.kind === "punished" ? m.eval_before : m.eval_after)}</b></span></div>` : "";
-  const link = g.url && g.platform !== "pgn" ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(W.openGame)}</a>` : "";
-  return `<div class="wk-board">${board}</div>
-    <div class="wk-text">
-      <span class="wk-kind k-${m.kind}">${esc(W.kinds[m.kind])}</span>
-      <h3 class="wk-hook">${esc(hook)}</h3>
-      <p class="muted">${esc(W.meta(g.opponent || "?", date(g.played_at), W.result[g.result] || g.result, m.move_number))}</p>
-      <p>${esc(W.why[m.kind](m))}</p>
-      ${swing}${lines}
-      <p class="muted wk-cap">“${esc(W.caption[m.kind](m))}”</p>
-      <div class="tac-actions">
-        <button class="btn" type="button" data-wkcopy="hook" data-wki="${i}">${esc(W.copyHook)}</button>
-        <button class="btn" type="button" data-wkcopy="reel" data-wki="${i}" ${det && det !== "loading" && det !== "error" ? "" : "disabled"}>${esc(W.copyReel)}</button>
-        <button class="btn" type="button" data-wkcopy="fen" data-wki="${i}" ${det && det.fen ? "" : "disabled"}>${esc(W.copyFen)}</button>
-        <button class="btn" type="button" data-report="${g.id}">${esc(W.report)}</button>
-        ${link}
-      </div>
+  if (vs.picks.has(i)) vs.picks.delete(i); else vs.picks.add(i);
+  vsPaint();
+  vsActions();
+}
+
+function vsCheck() {
+  const it = vsItem();
+  if (!it || vs.checked) return;
+  vs.spent += (Date.now() - vs.t0) / 1000;
+  vs.checked = true;
+  const sol = vsSolution(it);
+  vs.results[vs.i] = sol.size === vs.picks.size && [...vs.picks].every((i) => sol.has(i));
+  vsPaint();
+  vsActions();
+  vsFeedback();
+}
+
+function vsFeedback() {
+  const N = tn().vs, it = vsItem(), ok = vs.results[vs.i];
+  const sol = vsSolution(it);
+  const P = (sq) => pieceName(bd.board[sqIndex(sq)] || "");
+  const lines = [];
+  sol.forEach((x) => {
+    const txt = x.side === "mine" ? N.mine(P(x.square), x.square, P(x.by), x.by) : N.theirs(P(x.square), x.square, P(x.by), x.by);
+    lines.push(`<li class="${x.side}">${vs.picks.has(sqIndex(x.square)) ? "✓ " : ""}${esc(txt)}</li>`);
+  });
+  vs.picks.forEach((i) => { if (!sol.has(i)) lines.push(`<li class="wrong">✗ ${esc(N.wrongPick(pieceName(bd.board[i]), sqName(i)))}</li>`); });
+  const head = ok ? (sol.size ? N.right : N.rightNone) : N.partly;
+  const m = $id("coMsg");
+  m.className = "tac-msg " + (ok ? "good" : "bad");
+  m.innerHTML = `<b>${esc(head)}</b>${lines.length ? `<ul class="vs-list">${lines.join("")}</ul>` : ""}${it.from_mistake ? `<p class="muted" style="margin:6px 0 0">${esc(N.fromMistake)}</p>` : ""}`;
+  $id("coHead").textContent = N.head(vs.i + 1, vs.data.items.length, vs.results.filter(Boolean).length, mmss(vsElapsed()));
+}
+
+function vsNext() {
+  vs.i += 1; vs.picks = new Set(); vs.checked = false; vs.t0 = Date.now();
+  if (vs.i >= vs.data.items.length) vsSave();
+  renderVision();
+}
+
+async function vsSave() {
+  if (vs.saved || !vs.data) return;
+  vs.saved = true;
+  const correct = vs.results.filter(Boolean).length;
+  try { vs.hist = await apiJson("vision/result", { day: localDay(), correct, total: vs.data.items.length, seconds: Math.round(vs.spent) }); }
+  catch { /* Ergebnis ist dann nur nicht im Verlauf */ }
+  td.vision = vs.hist;
+  if (co.mode === "vision" && vs.i >= vs.data.items.length) renderVisionDone();
+}
+
+function sparkHtml(runs) {
+  if (!runs || !runs.length) return "";
+  const bars = runs.slice(-15).map((r, k, a) => `<i class="${k === a.length - 1 ? "last" : ""}" style="height:${Math.max(8, Math.round(100 * r.correct / Math.max(1, r.total)))}%" title="${esc(r.day)}: ${r.correct}/${r.total} · ${mmss(r.seconds)}"></i>`).join("");
+  return `<div class="spark">${bars}</div>`;
+}
+
+function renderVisionDone() {
+  const N = tn().vs, n = vs.data.items.length, c = vs.results.filter(Boolean).length;
+  frame(N.title, "");
+  const h = vs.hist;
+  $id("coBody").innerHTML = `<div class="co-done">
+      <div class="big">${c === n ? "🏆" : "✓"}</div>
+      <h3>${esc(N.doneTitle)}</h3>
+      <p>${esc(N.doneSub(c, n, mmss(vs.spent)))}</p>
+      ${h && h.runs && h.runs.length > 1 ? `<p class="muted" style="margin-top:12px">${esc(N.history)}</p>${sparkHtml(h.runs)}` : ""}
+      ${h && h.best ? `<p class="muted">${esc(N.best(h.best.correct, h.best.total, mmss(h.best.seconds)))}</p>` : ""}
+      <div class="tac-actions" style="justify-content:center"><button type="button" class="btn primary" data-vs="again">${esc(N.again)}</button></div>
     </div>`;
 }
 
-function fillMoment(m) {
-  const d = wk.data;
-  if (!d || view !== "week") return;
-  const i = d.moments.indexOf(m);
-  const el = $id("wkm" + i);
-  if (el) el.innerHTML = momentHtml(m, i);
+// --------------------------------------------------------------------------
+// Motiv-Drill: Auswahl
+// --------------------------------------------------------------------------
+const dp = { data: null, error: null };
+async function loadDrillThemes() {
+  try { dp.data = await api("drill/themes?day=" + localDay()); dp.error = null; td.drill = dp.data; }
+  catch (err) { dp.error = err.message; }
+  if (co.mode === "drillpick") renderTraining();
 }
-
-function videoOutline(d) {
-  const W = tw(), V = W.video, s = d.summary;
-  const top = d.moments[0];
-  const lines = [];
-  if (top) lines.push(V.cold(W.hook[top.kind](top, wk.details.get(top.move_id))));
-  lines.push(V.games(s.games, s.wins, s.draws, s.losses));
-  d.moments.slice(0, 5).forEach((m) => {
-    const det = wk.details.get(m.move_id);
-    lines.push(V.moment(W.kinds[m.kind].replace(/^\S+\s/, ""), W.hook[m.kind](m, det && det.fen ? det : null), m.game.opponent || "?"));
-  });
-  if (s.accuracy != null) lines.push(V.stats(num(s.accuracy, 0), s.blunder_free, s.games));
-  const pts = Object.entries(s.points || {}).sort((a, b) => b[1] - a[1]);
-  if (pts.length && pts[0][1] > 0) lines.push(V.lesson(tj().steps[pts[0][0]].q));
-  lines.push(V.next);
-  return lines;
+function renderDrillPick() {
+  const N = tn(), D = N.dr, d = dp.data, body = $id("coBody");
+  frame(D.pickTitle, D.pickIntro);
+  if (dp.error) { body.innerHTML = `<div class="note err">${esc(dp.error)}</div>`; return; }
+  if (!d) { body.innerHTML = `<div class="tac-empty">${esc(D.loading)}</div>`; return; }
+  const item = (x) => {
+    const T = N.themes[x.theme] || { name: x.theme, how: "" };
+    const usable = x.ready || x.recent;
+    const sub = usable ? D.item(x.recent, d.days, x.ready, x.open) : D.empty;
+    return `<button type="button" class="dr-item ${d.suggest === x.theme ? "sug" : ""}" data-theme="${x.theme}" ${usable ? "" : "disabled"}>
+      ${d.suggest === x.theme ? `<span class="rec">${esc(D.suggest)}</span>` : ""}
+      <b>${esc(T.name)}</b><span>${esc(sub)}</span>${!x.ready && x.recent ? `<span>${esc(D.prepare)}</span>` : ""}</button>`;
+  };
+  const group = (kind, title) => `<h3 class="dr-h">${esc(title)}</h3><div class="dr-list">${d.themes.filter((x) => x.kind === kind).map(item).join("")}</div>`;
+  body.innerHTML = group("error", D.groupError) + group("missed", D.groupMissed);
 }
-function videoHtml(d) {
-  const V = tw().video;
-  return `<div class="wk-video">
-    <div class="tac-top"><h3>${esc(V.title)}</h3><button class="btn" type="button" data-wkcopy="video">${esc(V.copy)}</button></div>
-    <p class="muted">${esc(V.intro)}</p>
-    <ol>${videoOutline(d).map((l) => `<li>${esc(l)}</li>`).join("")}</ol>
-  </div>`;
-}
-
-function gamesHtml(d) {
-  const W = tw();
-  const rows = d.games.slice().reverse().map((g) => `<tr>
-      <td>${esc(date(g.played_at))}</td><td>${esc(g.opponent || "?")}</td>
-      <td class="res-${g.result}">${esc(W.result[g.result] || g.result)}</td>
-      <td>${num(g.accuracy, 0)} %</td>
-      <td>${Math.round(g.worst_win)} – ${Math.round(g.best_win)} %</td>
-      <td><a href="#" data-report="${g.id}">${esc(W.report)}</a></td></tr>`).join("");
-  return `<h3 style="margin-top:22px">${esc(W.gamesTitle)}</h3>
-    <div class="wk-table"><table><thead><tr>${W.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); toast(tw().copied); }
-  catch {
-    const ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); toast(tw().copied); } catch { /* egal */ }
-    ta.remove();
-  }
-}
-
-document.addEventListener("click", (e) => {
-  const nav = e.target.closest("[data-wk]");
-  if (nav && !nav.disabled) {
-    wk.offset = Math.max(0, wk.offset + (nav.dataset.wk === "prev" ? 1 : -1));
-    wk.data = null; wk.sig = null;
-    renderWeekView();
-    return;
-  }
-  const c = e.target.closest("[data-wkcopy]");
-  if (!c || c.disabled || !wk.data) return;
-  const W = tw(), kind = c.dataset.wkcopy;
-  if (kind === "video") { copyText(videoOutline(wk.data).map((l, i) => `${i + 1}. ${l}`).join("\n")); return; }
-  const m = wk.data.moments[Number(c.dataset.wki)];
-  if (!m) return;
-  const det = wk.details.get(m.move_id);
-  const ok = det && det !== "loading" && det !== "error";
-  if (kind === "hook") copyText(W.hook[m.kind](m, ok ? det : null) + "\n" + W.caption[m.kind](m));
-  else if (kind === "fen" && ok) copyText(det.fen);
-  else if (kind === "reel" && ok) {
-    copyText(JSON.stringify({ ...det.export, kind: m.kind, hook: W.hook[m.kind](m, det), caption: W.caption[m.kind](m),
-                              opponent: m.game.opponent, date: m.game.played_at.slice(0, 10), result: m.game.result,
-                              mate_in: m.mate_in || null }, null, 2));
-  }
-});
 
 // --------------------------------------------------------------------------
-// Praesentationsmodus (seit 1.20): die Highlights der Woche live durchgehen.
-// Grosses Brett im Querformat fuer OBS, gesteuert mit der Tastatur:
-// Raetsel -> dein Zug (und was er erlaubt hat) -> Stockfish -> naechster Moment.
+// Ausprobieren: freies Brett mit Stockfish
 // --------------------------------------------------------------------------
-const I18N_L = {
-  en: {
-    present: "▶ Present live", train: (n) => `🎯 Train this week (${n} ${n === 1 ? "mistake" : "mistakes"})`, trainNone: "🎯 Train this week",
-    loading: "Preparing the moments with Stockfish…",
-    keys: "Space / → next · ← back · C countdown · R replay · F fullscreen · Esc exit",
-    introTitle: "My week", introSub: (a, b) => `${a} – ${b}`,
-    outroTitle: "Your turn", outro: (n) => (n ? `${n} ${n === 1 ? "mistake" : "mistakes"} this week — now I train them in Knightmare.` : "That was the week."),
-    outroSub: "Find your own patterns: knightmare.abetterdodo.ch",
-    steps: ["Puzzle", "My move", "Stockfish"],
-    toMove: (c) => (c === "white" ? "White to move" : "Black to move"),
-    ask: {
-      collapse: () => "I'm winning here. What do you play?",
-      missed_mate: (m) => `Mate in ${m.mate_in}. Can you find it?`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} is on the board. Do you see it?`,
-      punished: (m, d) => d && d.last && d.last.san ? `He just played ${d.last.san}. What now?` : "He just blundered. What now?",
-      unpunished: (m, d) => d && d.last && d.last.san ? `He just played ${d.last.san}. What now?` : "He just blundered. What now?",
-      comeback: () => "This looks lost. Can it still be saved?",
-      clock: () => "Who is better here — and what will the clock say?",
-    },
-    played: (san) => `I played ${san}.`, punish: (san) => `And he answers ${san}.`,
-    best: (san) => `Stockfish: ${san}`, same: "That was also Stockfish's move. ✓",
-    countdown: "Your guess?", rec: "wins – draws – losses",
-  },
-  de: {
-    present: "▶ Live präsentieren", train: (n) => `🎯 Diese Woche trainieren (${n} Fehler)`, trainNone: "🎯 Diese Woche trainieren",
-    loading: "Die Momente werden mit Stockfish vorbereitet …",
-    keys: "Leertaste / → weiter · ← zurück · C Countdown · R nochmal · F Vollbild · Esc beenden",
-    introTitle: "Meine Woche", introSub: (a, b) => `${a} – ${b}`,
-    outroTitle: "Jetzt du", outro: (n) => (n ? `${n} Fehler diese Woche – die trainiere ich jetzt in Knightmare.` : "Das war die Woche."),
-    outroSub: "Finde deine eigenen Muster: knightmare.abetterdodo.ch",
-    steps: ["Rätsel", "Mein Zug", "Stockfish"],
-    toMove: (c) => (c === "white" ? "Weiss am Zug" : "Schwarz am Zug"),
-    ask: {
-      collapse: () => "Ich stehe auf Gewinn. Was spielst du?",
-      missed_mate: (m) => `Matt in ${m.mate_in}. Findest du es?`,
-      missed_tactic: (m) => `${motifName(m.missed_motif)} steht auf dem Brett. Siehst du sie?`,
-      punished: (m, d) => d && d.last && d.last.san ? `Er hat gerade ${d.last.san} gespielt. Was jetzt?` : "Er hat gerade gepatzt. Was jetzt?",
-      unpunished: (m, d) => d && d.last && d.last.san ? `Er hat gerade ${d.last.san} gespielt. Was jetzt?` : "Er hat gerade gepatzt. Was jetzt?",
-      comeback: () => "Das sieht verloren aus. Geht da noch was?",
-      clock: () => "Wer steht hier besser – und was sagt die Uhr?",
-    },
-    played: (san) => `Ich habe ${san} gespielt.`, punish: (san) => `Und er antwortet ${san}.`,
-    best: (san) => `Stockfish: ${san}`, same: "Das war auch der Zug von Stockfish. ✓",
-    countdown: "Dein Tipp?", rec: "Siege – Remis – Niederlagen",
-  },
-};
-const tl = () => I18N_L[lang];
-const live = { open: false, slides: [], i: 0, run: 0, timer: null, cd: 0 };
+const sb = { start: null, white: true, moves: [], sans: [], eng: [], res: null, prevEval: null, prevTurn: null, prevBest: null,
+             prevBestSan: null, verdict: null, busy: false, error: null, ref: null, note: "",
+             auto: store.get("knightmare.sbAuto", "0") === "1", showBest: store.get("knightmare.sbBest", "0") === "1" };
 
-function arrFen(arr) {
-  let out = "";
-  for (let r = 7; r >= 0; r--) {
-    let empty = 0;
-    for (let f = 0; f < 8; f++) {
-      const p = arr[r * 8 + f];
-      if (!p) { empty++; continue; }
-      if (empty) { out += empty; empty = 0; }
-      out += p;
-    }
-    if (empty) out += empty;
-    if (r) out += "/";
-  }
-  return out + " w - - 0 1";
+// Von aussen: eine Stellung (fen, orientation, last, played/best fuer Pfeile).
+function sbOpen(pos) {
+  sb.start = pos.fen || null; sb.white = pos.orientation !== "black";
+  sb.moves = []; sb.sans = []; sb.eng = []; sb.res = null; sb.verdict = null; sb.error = null; sb.prevEval = null;
+  sb.ref = pos.played || pos.best || pos.last ? { played: pos.played || null, best: pos.best || null, last: pos.last || null } : null;
+  const N = tn().sb;
+  sb.note = pos.played_san && pos.best_san ? N.fromMistake(pos.played_san, pos.best_san) : (pos.note || "");
+}
+function openTry(pos) { setMode("sandbox", { position: pos }); }
+
+function sbStart() {
+  if (!sb.res && !sb.busy) sbSend(sb.moves, false);
+  renderTraining();
 }
 
-function buildSlides() {
-  const d = wk.data, slides = [{ type: "intro" }];
-  d.moments.forEach((m) => {
-    const det = wk.details.get(m.move_id);
-    if (!det || det === "loading" || det === "error") return;
-    slides.push({ type: "puzzle", m, det });
-    slides.push({ type: "played", m, det });
-    if (det.best && !det.best.same) slides.push({ type: "best", m, det });
-  });
-  slides.push({ type: "outro" });
-  return slides;
-}
-
-async function openLive() {
-  if (!wk.data || !wk.data.moments.length) return;
-  live.open = true;
-  let el = $id("live");
-  if (!el) {
-    el = document.createElement("div");
-    el.id = "live";
-    el.className = "live";
-    el.tabIndex = -1;
-    document.body.appendChild(el);
-  }
-  el.hidden = false;
-  el.innerHTML = `<div class="live-wait">${esc(tl().loading)}</div>`;
-  el.focus();
-  // Fehlende Details nachladen, bevor es losgeht.
-  for (const m of wk.data.moments) {
-    if (!live.open) return;
-    if (m.move_id && !wk.details.has(m.move_id)) {
-      wk.details.set(m.move_id, "loading");
-      try { wk.details.set(m.move_id, await api(`content/moment/${m.move_id}`)); } catch { wk.details.set(m.move_id, "error"); }
-    }
-    while (wk.details.get(m.move_id) === "loading") { await sleep(300); if (!live.open) return; }
-  }
-  live.slides = buildSlides();
-  live.i = 0;
-  showSlide();
-}
-
-function closeLive() {
-  live.open = false; live.run++;
-  clearInterval(live.timer);
-  const el = $id("live");
-  if (el) el.hidden = true;
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-}
-
-function liveBoard(arr, det, last, arrows) {
-  const d = { fen: arrFen(arr), orientation: det.orientation, last, consistent: true, ...arrows };
-  return miniBoard(d, "live");
-}
-
-function liveStatsHtml() {
-  const W = tw(), T = W.tiles, s = wk.data.summary;
-  const delta = s.rating_start != null && s.rating_end != null ? s.rating_end - s.rating_start : null;
-  const tile = (n, h) => `<div class="live-tile"><b>${esc(n)}</b><span>${esc(h)}</span></div>`;
-  return `<div class="live-tiles">
-    ${tile(s.games, T.games)}
-    ${tile(`${s.wins}–${s.draws}–${s.losses}`, tl().rec)}
-    ${delta != null ? tile((delta > 0 ? "+" : delta < 0 ? "−" : "±") + Math.abs(delta), `${T.rating} ${s.rating_start} → ${s.rating_end}`) : ""}
-    ${s.accuracy != null ? tile(num(s.accuracy, 0) + " %", T.acc) : ""}
-    ${tile(s.blunder_free, T.clean)}
-  </div>`;
-}
-
-function showSlide() {
-  const el = $id("live");
-  if (!el || !live.open) return;
-  live.run++;
-  clearInterval(live.timer); live.cd = 0;
-  const L = tl(), W = tw(), sl = live.slides[live.i], d = wk.data;
-  const progress = `<div class="live-progress"><i style="width:${Math.round((live.i + 1) / live.slides.length * 100)}%"></i></div>`;
-  const keys = `<div class="live-keys">${esc(L.keys)}</div>`;
-  if (sl.type === "intro" || sl.type === "outro") {
-    const trainN = (d.summary.blunders || 0) + (d.summary.mistakes || 0);
-    el.innerHTML = `${progress}<div class="live-card">
-      <div class="live-brand">♞ Knightmare</div>
-      <h1>${esc(sl.type === "intro" ? L.introTitle : L.outroTitle)}</h1>
-      ${sl.type === "intro" ? `<p class="live-sub">${esc(L.introSub(date(d.start), date(d.end)))}</p>${liveStatsHtml()}`
-        : `<p class="live-big">${esc(L.outro(trainN))}</p><p class="live-sub">${esc(L.outroSub)}</p>`}
-    </div>${keys}`;
+async function sbSend(moves, reply, own = null) {
+  sb.busy = true; sb.error = null;
+  sbMsg();
+  let res;
+  try { res = await apiJson("sandbox", { fen: sb.start, moves, reply }); }
+  catch (err) {
+    sb.busy = false; sb.error = err.message;
+    if (co.mode === "sandbox") renderSandbox();
     return;
   }
-  const m = sl.m, det = sl.det, g = m.game;
-  const steps = L.steps.map((t, k) => {
-    const on = (sl.type === "puzzle" && k === 0) || (sl.type === "played" && k === 1) || (sl.type === "best" && k === 2);
-    return `<span class="${on ? "on" : ""}">${esc(t)}</span>`;
-  }).join("");
-  let text = "";
-  if (sl.type === "puzzle") text = `<p class="live-ask">${esc(L.ask[m.kind](m, det))}</p><p class="live-sub">${esc(L.toMove(det.to_move))}</p>`;
-  else if (sl.type === "played") {
-    text = `<p class="live-ask">${esc(L.played(det.played.san))}</p>`;
-    if (det.best && det.best.same) text += `<p class="live-good">${esc(L.same)}</p>`;
-    if (det.refutation && det.win_after < 50) {
-      text += `<p class="live-bad">${esc(L.punish(det.refutation.san))}</p>`;
-      if (det.refutation.line) text += `<p class="live-sub">${esc(factText(det.refutation.line))}</p>`;
-    }
-    text += `<p class="live-sub">${esc(W.why[m.kind](m))}</p>`;
-  } else {
-    text = `<p class="live-ask live-good">${esc(L.best(det.best.san))}</p>`;
-    if (det.best.line) text += `<p class="live-sub">${esc(factText(det.best.line))}</p>`;
-    const facts = (det.best.facts || []).filter((f) => f.kind !== "quiet").map(factText).filter(Boolean);
-    if (facts.length) text += `<ul class="live-facts">${facts.map((f) => `<li>${esc(det.best.san)} ${esc(f)}</li>`).join("")}</ul>`;
+  sb.busy = false;
+  const keep = Math.min(sb.eng.length, moves.length);
+  sb.moves = res.moves.map((m) => m.uci);
+  sb.sans = res.moves.map((m) => m.san);
+  sb.eng = sb.eng.slice(0, keep);
+  while (sb.eng.length < moves.length) sb.eng.push(false);
+  if (res.reply) sb.eng.push(true);
+  if (own && res.eval && res.eval.win != null && sb.prevEval != null) {
+    const pov = (w) => (sb.prevTurn === "white" ? w : 100 - w);
+    const loss = Math.max(0, Math.round(pov(sb.prevEval) - pov(res.eval.win)));
+    sb.verdict = { loss, top: own === sb.prevBest, best_san: sb.prevBestSan, reply: res.reply ? res.reply.san : null };
+  } else if (!own) {
+    sb.verdict = res.reply ? { engineOnly: true, reply: res.reply.san } : null;
   }
-  el.innerHTML = `${progress}<div class="live-stage">
-      <div class="live-board" id="liveBoard"></div>
-      <div class="live-side">
-        <span class="wk-kind k-${m.kind}">${esc(W.kinds[m.kind])}</span>
-        <div class="live-meta">${esc(W.meta(g.opponent || "?", date(g.played_at), W.result[g.result] || g.result, m.move_number))}</div>
-        <div class="co-steps live-steps">${steps}</div>
-        ${text}
-        <div class="live-cd" id="liveCd"></div>
+  sb.res = res;
+  sb.prevEval = res.eval ? res.eval.win : null;
+  sb.prevTurn = res.turn;
+  sb.prevBest = res.eval ? res.eval.best : null;
+  sb.prevBestSan = res.eval ? res.eval.best_san : null;
+  if (co.mode === "sandbox") renderSandbox();
+}
+
+function sbMove(uci) {
+  if (sb.busy) return;
+  bd.board = applyUci(bd.board, uci); bd.last = moveSquares(uci); bd.arrows = []; bd.marks = {};
+  drawBoard();
+  sbSend([...sb.moves, uci], sb.auto, uci);
+}
+
+function evalText(e) {
+  if (!e || e.win == null) return "–";
+  if (e.over === "checkmate") return "#";
+  if (e.mate != null) return (e.mate > 0 ? "#" : "#-") + Math.abs(e.mate);
+  const p = (e.cp || 0) / 100;
+  return (p > 0 ? "+" : p < 0 ? "−" : "±") + Math.abs(p).toFixed(1);
+}
+function sanLine(fen, sans) {
+  const parts = fen.split(" ");
+  let n = Number(parts[5]) || 1, white = parts[1] !== "b";
+  const out = [];
+  sans.forEach((s, k) => {
+    if (white) out.push(`${n}. ${s}`);
+    else { out.push(k === 0 ? `${n}… ${s}` : s); n += 1; }
+    white = !white;
+  });
+  return out.join(" ");
+}
+
+function sbMsg() {
+  const el = $id("sbVerdict");
+  if (el && sb.busy && co.mode === "sandbox") { el.hidden = false; el.className = "sb-verdict"; el.textContent = tn().sb.thinking; }
+}
+
+function renderSandbox() {
+  const N = tn().sb, body = $id("coBody"), res = sb.res;
+  frame(N.title, sb.moves.length || sb.note ? "" : N.intro);
+  if (!res && !sb.error) { body.innerHTML = `<div class="tac-empty">${esc(N.thinking)}</div>`; return; }
+  if (!res) { body.innerHTML = `<div class="note err">${esc(sb.error)}</div><div class="tac-actions"><button type="button" class="btn" data-sb="initial">${esc(N.newGame)}</button></div>`; return; }
+  const e = res.eval;
+  const turn = res.turn === "white" ? N.white : N.black;
+  const win = e && e.win != null ? e.win : 50;
+  let verdict = "", vcls = "";
+  if (sb.error) { verdict = sb.error; vcls = "bad"; }
+  else if (e && e.over) { verdict = N.over[e.over] || ""; vcls = "warn"; }
+  else if (sb.verdict && sb.verdict.engineOnly) { verdict = N.replied(sb.verdict.reply); }
+  else if (sb.verdict) {
+    const v = sb.verdict, l = v.loss;
+    if (v.top) { verdict = N.verdict.top; vcls = "good"; }
+    else if (l < 10) { verdict = N.verdict.good; vcls = "good"; }
+    else if (l < 20) { verdict = N.verdict.inacc(l); vcls = "warn"; }
+    else if (l < 30) { verdict = N.verdict.mistake(l); vcls = "bad"; }
+    else { verdict = N.verdict.blunder(l); vcls = "bad"; }
+    if (!v.top && l >= 10 && v.best_san) verdict += N.would(v.best_san);
+    if (v.reply) verdict += " " + N.replied(v.reply);
+  } else if (sb.note && !sb.moves.length) { verdict = sb.note; }
+  let moveList = "";
+  if (sb.sans.length) {
+    const parts = (res.start_fen || "").split(" ");
+    let n = Number(parts[5]) || 1, white = parts[1] !== "b", html = "";
+    sb.sans.forEach((s, k) => {
+      if (white) html += `<span class="no">${n}.</span>`;
+      else if (k === 0) html += `<span class="no">${n}…</span>`;
+      html += `<button type="button" data-sbgo="${k}" class="${k === sb.sans.length - 1 ? "cur" : ""} ${sb.eng[k] ? "eng" : ""}">${esc(s)}</button>`;
+      if (!white) n += 1;
+      white = !white;
+    });
+    moveList = `<div class="sb-moves">${html}</div>`;
+  }
+  const line = e && e.line_san && e.line_san.length && sb.showBest ? `<p class="sb-line"><b>${esc(N.line)}:</b> ${esc(sanLine(res.fen, e.line_san))}</p>` : "";
+  body.innerHTML = `<div class="sb-layout">
+      <div class="sb-board">
+        <div class="evalbar ${sb.white ? "" : "flip"}" title="${esc(N.winFor(Math.round(win)))}"><i style="height:${win}%"></i></div>
+        ${boardHtml()}
       </div>
-    </div>${keys}`;
-  playSlide();
-}
-
-async function playSlide() {
-  const sl = live.slides[live.i], run = live.run, det = sl.det;
-  const box = () => $id("liveBoard");
-  let arr = fenBoard(det.fen);
-  const lastUci = det.last ? det.last.uci : null;
-  const draw = (last, arrows) => { if (box() && live.run === run) box().innerHTML = liveBoard(arr, det, last, arrows || {}); };
-  draw(lastUci, {});
-  if (sl.type === "puzzle") return;
-  await sleep(700);
-  const step = async (uci, cls) => {
-    if (live.run !== run) return false;
-    draw(lastUci, { [cls]: uci });
-    await sleep(650);
-    if (live.run !== run) return false;
-    arr = applyUci(arr, uci);
-    draw(uci, { [cls]: uci });
-    await sleep(900);
-    return live.run === run;
-  };
-  if (sl.type === "played") {
-    const good = det.best && det.best.same;
-    if (!(await step(det.played.uci, good ? "best" : "played"))) return;
-    if (det.refutation && det.win_after < 50) {
-      const line = det.refutation.line ? det.refutation.line.uci : [det.refutation.uci];
-      for (const u of line) if (!(await step(u, "refutation"))) return;
-    }
-  } else if (sl.type === "best") {
-    const line = det.best.line ? det.best.line.uci : (det.best.line_uci || [det.best.uci]).slice(0, 1);
-    for (let k = 0; k < line.length; k++) if (!(await step(line[k], k % 2 === 0 ? "best" : "refutation"))) return;
+      <div>
+        <div class="sb-eval">${esc(evalText(e))}<small>${esc(N.toMove(turn))}${e && e.win != null ? " · " + esc(N.winFor(Math.round(win))) : ""}</small></div>
+        <div class="sb-verdict ${vcls}" id="sbVerdict" ${verdict ? "" : "hidden"}>${esc(verdict)}</div>
+        ${!res.engine ? `<p class="muted">${esc(N.noEngine)}</p>` : ""}
+        ${line}
+        <div class="sb-opts">
+          <label><input type="checkbox" data-sbopt="auto" ${sb.auto ? "checked" : ""}> ${esc(N.auto)}</label>
+          <label><input type="checkbox" data-sbopt="best" ${sb.showBest ? "checked" : ""}> ${esc(N.showBest)}</label>
+        </div>
+        ${moveList}
+        <div class="tac-actions">
+          <button type="button" class="btn" data-sb="undo" ${sb.moves.length && !sb.busy ? "" : "disabled"}>${esc(N.undo)}</button>
+          <button type="button" class="btn" data-sb="engine" ${res.legal.length && !sb.busy ? "" : "disabled"}>${esc(N.engineMove)}</button>
+          <button type="button" class="btn" data-sb="flip">${esc(N.flip)}</button>
+          <button type="button" class="btn" data-sb="reset" ${sb.moves.length && !sb.busy ? "" : "disabled"}>${esc(N.reset)}</button>
+        </div>
+        <div class="sb-fen">
+          <input type="text" id="sbFen" placeholder="${esc(N.fen)}" value="" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn" data-sb="load">${esc(N.load)}</button>
+          <button type="button" class="btn" data-sb="initial">${esc(N.newGame)}</button>
+        </div>
+      </div>
+    </div>`;
+  const arrows = [];
+  if (!sb.moves.length && sb.ref) {
+    if (sb.ref.played) arrows.push({ uci: sb.ref.played, cls: "played" });
+    if (sb.ref.best) arrows.push({ uci: sb.ref.best, cls: "best" });
   }
+  if (sb.showBest && e && e.best && !(sb.ref && !sb.moves.length && sb.ref.best === e.best)) arrows.push({ uci: e.best, cls: "best" });
+  setBoard(res.fen, { white: sb.white, legal: res.legal, last: res.last || (sb.ref && !sb.moves.length ? sb.ref.last : null),
+                      active: !sb.busy && !(e && e.over), onMove: sbMove, arrows });
+  drawBoard();
 }
 
-function countdown(secs = 10) {
-  const el = $id("liveCd");
-  if (!el) return;
-  clearInterval(live.timer);
-  live.cd = secs;
-  const tick = () => {
-    if (!$id("liveCd")) { clearInterval(live.timer); return; }
-    $id("liveCd").innerHTML = live.cd > 0 ? `<b>${live.cd}</b><span>${esc(tl().countdown)}</span>` : "";
-    if (live.cd <= 0) clearInterval(live.timer);
-    live.cd--;
-  };
-  tick();
-  live.timer = setInterval(tick, 1000);
+function sbUndo() {
+  if (!sb.moves.length || sb.busy) return;
+  let k = sb.moves.length;
+  while (k > 0 && sb.eng[k - 1]) k -= 1;   // Antworten von Stockfish mitnehmen
+  k = Math.max(0, k - 1);
+  sb.verdict = null;
+  sbSend(sb.moves.slice(0, k), false);
 }
 
-document.addEventListener("keydown", (e) => {
-  if (!live.open) return;
-  const k = e.key;
-  if (k === "Escape") { e.preventDefault(); closeLive(); return; }
-  if (!live.slides.length) return;
-  if (k === " " || k === "ArrowRight" || k === "PageDown" || k === "Enter") {
-    e.preventDefault();
-    if (live.i < live.slides.length - 1) { live.i++; showSlide(); }
-  } else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") {
-    e.preventDefault();
-    if (live.i > 0) { live.i--; showSlide(); }
-  } else if (k === "c" || k === "C") { e.preventDefault(); countdown(10); }
-  else if (k === "r" || k === "R") { e.preventDefault(); showSlide(); }
-  else if (k === "f" || k === "F") {
-    e.preventDefault();
-    const el = $id("live");
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+$id("coBody").addEventListener("change", (e) => {
+  const o = e.target.closest("[data-sbopt]");
+  if (!o) return;
+  if (o.dataset.sbopt === "auto") {
+    sb.auto = o.checked; store.set("knightmare.sbAuto", sb.auto ? "1" : "0");
+  } else { sb.showBest = o.checked; store.set("knightmare.sbBest", sb.showBest ? "1" : "0"); renderSandbox(); }
+});
+$id("coBody").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.id === "sbFen") { e.preventDefault(); const b = document.querySelector('[data-sb="load"]'); if (b) b.click(); }
+});
+
+// Klicks der neuen Modi im Trainings-Koerper.
+$id("coBody").addEventListener("click", (e) => {
+  const v = e.target.closest("[data-vs]");
+  if (v) {
+    const a = v.dataset.vs;
+    if (a === "check") vsCheck();
+    else if (a === "next") vsNext();
+    else if (a === "again") loadVision();
+    else if (a === "try") { const it = vsItem(); if (it) openTry({ fen: it.fen, orientation: it.orientation, last: it.last, note: tn().sb.fromPos }); }
+    return;
+  }
+  const th = e.target.closest("[data-theme]");
+  if (th && !th.disabled) { setMode("drill", { theme: th.dataset.theme }); return; }
+  const go = e.target.closest("[data-sbgo]");
+  if (go && !sb.busy) { sb.verdict = null; sbSend(sb.moves.slice(0, Number(go.dataset.sbgo) + 1), false); return; }
+  const s = e.target.closest("[data-sb]");
+  if (!s || s.disabled) return;
+  const a = s.dataset.sb;
+  if (a === "undo") sbUndo();
+  else if (a === "engine") { sb.verdict = null; sbSend(sb.moves, true); }
+  else if (a === "flip") { sb.white = !sb.white; renderSandbox(); }
+  else if (a === "reset") { sb.verdict = null; sbSend([], false); }
+  else if (a === "initial") { sbOpen({ fen: null, orientation: sb.white ? "white" : "black" }); sbSend([], false); renderSandbox(); }
+  else if (a === "load") {
+    const fen = ($id("sbFen").value || "").trim();
+    if (!fen) return;
+    sbOpen({ fen, orientation: fen.split(" ")[1] === "b" ? "black" : "white" });
+    sbSend([], false);
+    renderSandbox();
   }
 });
-// Klick auf die rechte Haelfte = weiter, linke = zurueck (Fernbedienung, Maus).
+
+// "Ausprobieren" an jedem Brett zu einem Fehler (Analyse, Partien, Mein Weg ...).
 document.addEventListener("click", (e) => {
-  if (!live.open || !e.target.closest("#live") || !live.slides.length) return;
-  if (e.clientX > window.innerWidth / 2) { if (live.i < live.slides.length - 1) { live.i++; showSlide(); } }
-  else if (live.i > 0) { live.i--; showSlide(); }
+  const b = e.target.closest("[data-try]");
+  if (!b) return;
+  e.preventDefault();
+  const d = boardCache.get(Number(b.dataset.try));
+  if (!d || typeof d !== "object") return;
+  openTry({ fen: d.fen, orientation: d.orientation, last: d.last, played: d.played, best: d.best,
+            played_san: d.played_san, best_san: d.best_san });
 });
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-wklive]");
-  if (!b || b.disabled) return;
-  if (b.dataset.wklive === "present") openLive();
-  else startWeekTraining(wk.offset);
+
+// --------------------------------------------------------------------------
+// Heute: die Startseite
+// --------------------------------------------------------------------------
+const td = { vision: undefined, drill: undefined, journey: undefined, game: undefined, sig: null, loading: false };
+async function loadToday() {
+  td.loading = true;
+  const parts = [];
+  if (timeClass !== "all") parts.push("time_class=" + timeClass);
+  if (platform !== "all") parts.push("platform=" + platform);
+  const qs = parts.join("&");
+  await Promise.all([
+    api("vision/history").then((d) => { td.vision = d; }).catch(() => { td.vision = null; }),
+    api("drill/themes?day=" + localDay()).then((d) => { td.drill = d; dp.data = d; }).catch(() => { td.drill = null; }),
+    api("journey?" + qs).then((d) => { td.journey = d; }).catch(() => { td.journey = null; }),
+    api("review/games?limit=1&" + qs).then((d) => { td.game = d.games && d.games[0] ? d.games[0] : null; }).catch(() => { td.game = null; }),
+  ]);
+  td.loading = false;
+  renderToday();
+}
+
+function renderToday() {
+  if (view !== "today" || isOnline()) return;
+  const N = tn(), T = N.td;
+  const sig = [timeClass, platform].join("|");
+  if (td.sig !== sig && !td.loading) { td.sig = sig; loadToday(); }
+  const day = co.dayData;
+  let sTxt = T.sessionNone, sGo = T.start, meter = "";
+  if (day && day.items && day.items.length) {
+    const done = day.items.filter((i) => i.result).length;
+    sTxt = T.sessionSub(done, day.items.length) + (day.stats && day.stats.streak ? " · " + T.streak(day.stats.streak) : "");
+    sGo = done >= day.items.length ? T.doneTxt : done ? T.cont : T.start;
+    meter = `<div class="meter"><i style="width:${Math.round(100 * done / day.items.length)}%"></i></div>`;
+  }
+  const vl = td.vision && td.vision.last;
+  const vTxt = vl ? T.visionLast(vl.correct, vl.total, mmss(vl.seconds)) : T.visionNever;
+  const dsug = td.drill && td.drill.suggest ? td.drill.themes.find((x) => x.theme === td.drill.suggest) : null;
+  const dTxt = dsug && dsug.recent && N.themes[dsug.theme] ? T.drillSug(N.themes[dsug.theme].name, dsug.recent) : T.drillNone;
+  const cur = td.journey && td.journey.current;
+  const goal = td.journey && td.journey.goal;
+  const weekTxt = cur && cur.games ? T.weekLine(cur.games, cur.blunder_free, goal ? goal.target : "–") : T.weekNone;
+  const focus = td.journey && td.journey.focus && tj().steps[td.journey.focus];
+  const g = td.game;
+  const gameHtml = g ? `<div class="card"><div class="tl-head"><h3>${esc(T.lastGame)}</h3><span class="muted">${esc(date(g.played_at))}</span></div>
+      <p class="tl-big">${esc(T.result[g.result] || g.result)} · ${esc(sideName(g.color))} · ${esc(g.opponent || "?")}${g.opponent_rating ? ` (${g.opponent_rating})` : ""}</p>
+      <p class="muted">${esc(g.opening || "")}${g.accuracy != null ? ` · ${num(g.accuracy, 0)} %` : ""} · ${g.blunders || 0}×?? · ${g.mistakes || 0}×?</p>
+      <div class="tac-actions"><a href="#" class="btn" data-report="${g.id}">${esc(T.openReport)}</a></div></div>` : "";
+  $id("tdBody").innerHTML = `<div style="margin:0 0 12px">
+      <h2 style="margin:0">${esc(T.title)}</h2><p class="muted" style="margin:4px 0 0">${esc(T.sub)}</p></div>
+    <div class="td-grid">
+      <button type="button" class="td-tile main" data-td="day"><span class="ic">📅</span><b>${esc(T.session)}</b><span>${esc(sTxt)}</span>${meter}<span class="go">${esc(sGo)}</span></button>
+      <button type="button" class="td-tile" data-td="vision"><span class="ic">👁</span><b>${esc(T.vision)}</b><span>${esc(vTxt)}</span>${td.vision && td.vision.runs && td.vision.runs.length > 1 ? sparkHtml(td.vision.runs) : ""}<span class="go">${esc(T.go)}</span></button>
+      <button type="button" class="td-tile" data-td="drill"><span class="ic">🎯</span><b>${esc(T.drill)}</b><span>${esc(dTxt)}</span><span class="go">${esc(T.go)}</span></button>
+      <button type="button" class="td-tile" data-td="sandbox"><span class="ic">🔍</span><b>${esc(T.sandbox)}</b><span>${esc(T.sandboxSub)}</span><span class="go">${esc(T.go)}</span></button>
+    </div>
+    <div class="two">
+      <div class="card"><div class="tl-head"><h3>${esc(T.week)}</h3></div><p class="tl-big">${esc(weekTxt)}</p>
+        ${focus ? `<p class="muted">${esc(tj().focusFlag)}: ${esc(focus.q)}</p>` : ""}</div>
+      ${gameHtml}
+    </div>`;
+}
+$id("tdBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-td]");
+  if (!b) return;
+  const a = b.dataset.td;
+  if (a === "drill") {
+    const s = td.drill && td.drill.suggest;
+    if (s) setMode("drill", { theme: s }); else setMode("drillpick");
+  } else setMode(a);
 });
 
 // --------------------------------------------------------------------------
