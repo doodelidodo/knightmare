@@ -4951,7 +4951,7 @@ function renderDrillPick() {
     const T = N.themes[x.theme] || { name: x.theme, how: "" };
     const usable = x.ready || x.recent;
     const sub = usable ? D.item(x.recent, d.days, x.ready, x.open) : D.empty;
-    return `<button type="button" class="dr-item ${d.suggest === x.theme ? "sug" : ""}" data-theme="${x.theme}" ${usable ? "" : "disabled"}>
+    return `<button type="button" class="dr-item ${d.suggest === x.theme ? "sug" : ""}" data-drill-theme="${x.theme}" ${usable ? "" : "disabled"}>
       ${d.suggest === x.theme ? `<span class="rec">${esc(D.suggest)}</span>` : ""}
       <b>${esc(T.name)}</b><span>${esc(sub)}</span>${!x.ready && x.recent ? `<span>${esc(D.prepare)}</span>` : ""}</button>`;
   };
@@ -5150,8 +5150,8 @@ $id("coBody").addEventListener("click", (e) => {
     else if (a === "try") { const it = vsItem(); if (it) openTry({ fen: it.fen, orientation: it.orientation, last: it.last, note: tn().sb.fromPos }); }
     return;
   }
-  const th = e.target.closest("[data-theme]");
-  if (th && !th.disabled) { setMode("drill", { theme: th.dataset.theme }); return; }
+  const th = e.target.closest("[data-drill-theme]");
+  if (th && !th.disabled) { setMode("drill", { theme: th.dataset.drillTheme }); return; }
   const go = e.target.closest("[data-sbgo]");
   if (go && !sb.busy) { sb.verdict = null; sbSend(sb.moves.slice(0, Number(go.dataset.sbgo) + 1), false); return; }
   const s = e.target.closest("[data-sb]");
